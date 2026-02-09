@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🚀 מדריכי AI למתחילים — Kaniel Tordjman</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Assistant:wght@300;400;600;700;800&display=swap');
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        :root {
+            --bg-dark: #0a0a0f; --bg-card: #16161d; --bg-code: #1a1a24;
+            --accent-cyan: #00ffcc; --accent-purple: #8b5cf6; --accent-orange: #ff6b35;
+            --text-primary: #e8e8ea; --text-secondary: #a8a8b0; --text-muted: #68686f;
+            --border: rgba(255, 255, 255, 0.1); --shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+        }
+        body { background: var(--bg-dark); color: var(--text-primary); font-family: 'Assistant', sans-serif; line-height: 1.7; }
+        body::before {
+            content: ''; position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: radial-gradient(ellipse at 20% 30%, rgba(139, 92, 246, 0.15) 0%, transparent 50%),
+                        radial-gradient(ellipse at 80% 70%, rgba(0, 255, 204, 0.1) 0%, transparent 50%);
+            z-index: -1; animation: gradientShift 20s ease infinite;
+        }
+        @keyframes gradientShift { 0%, 100% { opacity: 1; } 50% { opacity: 0.8; } }
+        .container { max-width: 900px; margin: 0 auto; padding: 3rem 2rem; }
+        .hero { text-align: center; padding: 4rem 0 3rem; }
+        .hero h1 {
+            font-size: clamp(2rem, 5vw, 3.5rem); font-weight: 800;
+            background: linear-gradient(135deg, var(--accent-cyan), var(--accent-purple));
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+            margin-bottom: 1rem;
+        }
+        .hero p { font-size: 1.2rem; color: var(--text-secondary); max-width: 600px; margin: 0 auto 0.5rem; }
+        .hero .sub { font-size: 0.95rem; color: var(--text-muted); }
+        .guides { display: flex; flex-direction: column; gap: 1.5rem; margin-top: 3rem; }
+        .guide-card {
+            display: flex; gap: 1.5rem; align-items: center;
+            background: var(--bg-card); border: 1px solid var(--border); border-radius: 20px;
+            padding: 2rem; text-decoration: none; color: inherit;
+            transition: all 0.3s ease; position: relative; overflow: hidden;
+        }
+        .guide-card::before {
+            content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 2px;
+            background: linear-gradient(90deg, var(--accent-cyan), var(--accent-purple));
+            transform: scaleX(0); transform-origin: left; transition: transform 0.5s ease;
+        }
+        .guide-card:hover::before { transform: scaleX(1); }
+        .guide-card:hover { transform: translateY(-4px); border-color: rgba(139, 92, 246, 0.3); box-shadow: var(--shadow); }
+        .guide-num {
+            min-width: 60px; height: 60px; display: flex; align-items: center; justify-content: center;
+            background: linear-gradient(135deg, var(--accent-purple), var(--accent-cyan));
+            border-radius: 16px; font-size: 1.5rem; font-weight: 800; color: var(--bg-dark);
+        }
+        .guide-info { flex: 1; }
+        .guide-info h2 { font-size: 1.4rem; font-weight: 700; color: var(--text-primary); margin-bottom: 0.3rem; }
+        .guide-info p { font-size: 0.95rem; color: var(--text-secondary); margin: 0; }
+        .guide-badge {
+            display: inline-block; padding: 0.3rem 0.8rem; border-radius: 20px; font-size: 0.75rem;
+            font-weight: 600; margin-top: 0.5rem;
+            background: linear-gradient(135deg, rgba(139, 92, 246, 0.2), rgba(0, 255, 204, 0.1));
+            border: 1px solid var(--accent-purple); color: var(--accent-cyan);
+        }
+        .guide-arrow { font-size: 1.5rem; color: var(--text-muted); transition: transform 0.3s; }
+        .guide-card:hover .guide-arrow { transform: translateX(-5px); color: var(--accent-cyan); }
+        footer { text-align: center; padding: 3rem 2rem; margin-top: 3rem; border-top: 1px solid var(--border); color: var(--text-muted); }
+        footer a { color: var(--accent-cyan); text-decoration: none; }
+        @keyframes slideIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+        .guide-card { animation: slideIn 0.6s ease backwards; }
+        .guide-card:nth-child(1) { animation-delay: 0.05s; }
+        .guide-card:nth-child(2) { animation-delay: 0.1s; }
+        .guide-card:nth-child(3) { animation-delay: 0.15s; }
+        .guide-card:nth-child(4) { animation-delay: 0.2s; }
+        .guide-card:nth-child(5) { animation-delay: 0.25s; }
+        @media (max-width: 600px) {
+            .guide-card { flex-direction: column; text-align: center; }
+            .guide-arrow { display: none; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="hero">
+            <h1>🚀 מדריכי AI למתחילים</h1>
+            <p>מאפס ועד סוכנים חכמים שעובדים בשבילך — בעברית, בשפה פשוטה, צעד אחר צעד.</p>
+            <p class="sub">5 מדריכים • ~5 שעות סה"כ • אפס ניסיון נדרש</p>
+        </div>
+
+        <div class="guides">
+            <a href="guide-0-basics.html" class="guide-card">
+                <div class="guide-num">0</div>
+                <div class="guide-info">
+                    <h2>🧠 מילון AI + התקנת Claude Code</h2>
+                    <p>25 מונחים שחייבים לדעת, מה זה Claude Code, התקנה צעד-אחר-צעד, השיחה הראשונה שלך</p>
+                    <span class="guide-badge">⏱ 30 דק' · מתחילים כאן!</span>
+                </div>
+                <span class="guide-arrow">←</span>
+            </a>
+
+            <a href="guide-1-setup.html" class="guide-card">
+                <div class="guide-num">1</div>
+                <div class="guide-info">
+                    <h2>🔧 הגדרות ראשוניות — GitHub, Gmail, Skills</h2>
+                    <p>פתיחת חשבון GitHub, חיבור Gmail, התקנת Skills, הרשאות, CLAUDE.md</p>
+                    <span class="guide-badge">⏱ 45 דק' · הגדרות</span>
+                </div>
+                <span class="guide-arrow">←</span>
+            </a>
+
+            <a href="agents-guide.html" class="guide-card">
+                <div class="guide-num">2</div>
+                <div class="guide-info">
+                    <h2>🤖 בניית AI Agents — Morning Briefing + Email Scanner</h2>
+                    <p>סוכן חדשות אוטומטי, סורק מיילים, Telegram Bot, תזמון עם launchd</p>
+                    <span class="guide-badge">⏱ 2 שעות · פרויקט מלא</span>
+                </div>
+                <span class="guide-arrow">←</span>
+            </a>
+
+            <a href="guide-3-first-app.html" class="guide-card">
+                <div class="guide-num">3</div>
+                <div class="guide-info">
+                    <h2>📱 בנה אפליקציה ראשונה — בלי שורת קוד אחת</h2>
+                    <p>Vibe Coding: תאר בעברית → Claude Code בונה → Deploy ל-Vercel בחינם</p>
+                    <span class="guide-badge">⏱ 60 דק' · הכי מגניב!</span>
+                </div>
+                <span class="guide-arrow">←</span>
+            </a>
+
+            <a href="guide-4-automations.html" class="guide-card">
+                <div class="guide-num">4</div>
+                <div class="guide-info">
+                    <h2>⚡ 5 אוטומציות AI שעובדות 24/7</h2>
+                    <p>תקציר בוקר, סורק מיילים, בוט שירות, התראות, תוכן לרשתות — עלות $15/חודש</p>
+                    <span class="guide-badge">⏱ 90 דק' · מתקדם</span>
+                </div>
+                <span class="guide-arrow">←</span>
+            </a>
+        </div>
+
+        <footer>
+            <p><strong>נבנה על ידי:</strong> Kaniel Tordjman (<a href="https://github.com/kaniel149" target="_blank">@kaniel149</a>)</p>
+            <p><strong>רישיון:</strong> MIT — חופשי לשימוש, העתקה, ושיפור</p>
+            <p style="margin-top: 1rem;"><a href="mailto:k@kanielt.com">k@kanielt.com</a> · <a href="https://kanielt.com" target="_blank">kanielt.com</a></p>
+        </footer>
+    </div>
+</body>
+</html>

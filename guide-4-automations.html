@@ -1,0 +1,1018 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>⚡ מדריך 4 — חמש אוטומציות AI שעובדות 24/7</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Assistant:wght@300;400;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap');
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        :root {
+            --bg-dark: #0a0a0f;
+            --bg-card: #16161d;
+            --bg-code: #1a1a24;
+            --accent-cyan: #00ffcc;
+            --accent-purple: #8b5cf6;
+            --accent-orange: #ff6b35;
+            --text-primary: #e8e8ea;
+            --text-secondary: #a8a8b0;
+            --text-muted: #68686f;
+            --border: rgba(255, 255, 255, 0.1);
+            --shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+        }
+        body {
+            background: var(--bg-dark);
+            color: var(--text-primary);
+            font-family: 'Assistant', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            line-height: 1.7;
+            overflow-x: hidden;
+        }
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background:
+                radial-gradient(ellipse at 20% 30%, rgba(139, 92, 246, 0.15) 0%, transparent 50%),
+                radial-gradient(ellipse at 80% 70%, rgba(0, 255, 204, 0.1) 0%, transparent 50%);
+            z-index: -1;
+            animation: gradientShift 20s ease infinite;
+        }
+        @keyframes gradientShift {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.8; transform: scale(1.1); }
+        }
+        .container { max-width: 1100px; margin: 0 auto; padding: 3rem 2rem; }
+        .hero { text-align: center; padding: 4rem 0; margin-bottom: 4rem; position: relative; }
+        .hero::after {
+            content: ''; position: absolute; bottom: 0; left: 50%; transform: translateX(-50%);
+            width: 200px; height: 2px;
+            background: linear-gradient(90deg, transparent, var(--accent-cyan), transparent);
+        }
+        .hero h1 {
+            font-size: clamp(2rem, 5vw, 3.5rem); font-weight: 800;
+            background: linear-gradient(135deg, var(--accent-cyan), var(--accent-purple));
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+            margin-bottom: 1.5rem; letter-spacing: -0.02em;
+        }
+        .hero p { font-size: 1.3rem; color: var(--text-secondary); max-width: 700px; margin: 0 auto; }
+        .hero .hero-badge {
+            display: inline-block; padding: 0.5rem 1.2rem; border-radius: 20px; font-size: 0.9rem;
+            font-weight: 600; margin-bottom: 1.5rem;
+            background: linear-gradient(135deg, rgba(139, 92, 246, 0.2), rgba(0, 255, 204, 0.1));
+            border: 1px solid var(--accent-purple); color: var(--accent-cyan);
+        }
+        .card {
+            background: var(--bg-card); border: 1px solid var(--border); border-radius: 20px;
+            padding: 2.5rem; margin-bottom: 2rem; box-shadow: var(--shadow);
+            transition: all 0.3s ease; position: relative; overflow: hidden;
+        }
+        .card::before {
+            content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 2px;
+            background: linear-gradient(90deg, var(--accent-cyan), var(--accent-purple));
+            transform: scaleX(0); transform-origin: left; transition: transform 0.5s ease;
+        }
+        .card:hover::before { transform: scaleX(1); }
+        .card:hover { transform: translateY(-4px); border-color: rgba(139, 92, 246, 0.3); }
+        h2 { font-size: 2rem; font-weight: 700; margin-bottom: 1.5rem; color: var(--accent-cyan); display: flex; align-items: center; gap: 0.5rem; }
+        h3 { font-size: 1.5rem; font-weight: 600; margin: 2rem 0 1rem; color: var(--text-primary); }
+        h4 { font-size: 1.2rem; font-weight: 600; margin: 1.5rem 0 1rem; color: var(--accent-purple); }
+        p { margin-bottom: 1rem; color: var(--text-secondary); }
+        pre {
+            background: var(--bg-code); border: 1px solid var(--border); border-radius: 12px;
+            padding: 1.5rem; margin: 1.5rem 0; overflow-x: auto; direction: ltr; text-align: left;
+            font-family: 'JetBrains Mono', monospace; font-size: 0.9rem; line-height: 1.6;
+        }
+        code { font-family: 'JetBrains Mono', monospace; background: rgba(139, 92, 246, 0.15); padding: 0.2rem 0.5rem; border-radius: 4px; font-size: 0.9em; color: var(--accent-cyan); }
+        pre code { background: none; padding: 0; color: var(--text-primary); }
+        ul, ol { margin: 1rem 0 1rem 2rem; color: var(--text-secondary); }
+        li { margin: 0.5rem 0; }
+        .badge { display: inline-block; padding: 0.4rem 1rem; border-radius: 20px; font-size: 0.85rem; font-weight: 600; margin: 0.25rem; background: linear-gradient(135deg, rgba(139, 92, 246, 0.2), rgba(0, 255, 204, 0.1)); border: 1px solid var(--accent-purple); color: var(--accent-cyan); }
+        table { width: 100%; border-collapse: collapse; margin: 2rem 0; background: var(--bg-code); border-radius: 12px; overflow: hidden; }
+        th { background: linear-gradient(135deg, rgba(139, 92, 246, 0.3), rgba(0, 255, 204, 0.2)); padding: 1rem; text-align: right; font-weight: 600; color: var(--text-primary); }
+        td { padding: 1rem; border-top: 1px solid var(--border); color: var(--text-secondary); }
+        tr:hover { background: rgba(139, 92, 246, 0.05); }
+        .warning { background: linear-gradient(135deg, rgba(255, 107, 53, 0.1), rgba(255, 107, 53, 0.05)); border-right: 4px solid var(--accent-orange); border-radius: 8px; padding: 1.5rem; margin: 1.5rem 0; }
+        .success { background: linear-gradient(135deg, rgba(0, 255, 204, 0.1), rgba(0, 255, 204, 0.05)); border-right: 4px solid var(--accent-cyan); border-radius: 8px; padding: 1.5rem; margin: 1.5rem 0; }
+        .info { background: linear-gradient(135deg, rgba(139, 92, 246, 0.1), rgba(139, 92, 246, 0.05)); border-right: 4px solid var(--accent-purple); border-radius: 8px; padding: 1.5rem; margin: 1.5rem 0; }
+        .diagram {
+            background: var(--bg-code); border: 1px solid var(--border); border-radius: 12px;
+            padding: 2rem; margin: 2rem 0; font-family: 'JetBrains Mono', monospace;
+            font-size: 0.85rem; line-height: 1.8; color: var(--text-secondary);
+            white-space: pre; overflow-x: auto; direction: ltr; text-align: left;
+        }
+        .nav { background: var(--bg-card); border: 1px solid var(--border); border-radius: 16px; padding: 1.5rem; margin-bottom: 2rem; box-shadow: var(--shadow); }
+        .nav h3 { margin-top: 0; font-size: 1.2rem; color: var(--accent-purple); }
+        .nav a { display: block; padding: 0.5rem 0; color: var(--text-secondary); text-decoration: none; transition: color 0.2s; }
+        .nav a:hover { color: var(--accent-cyan); }
+        .auto-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1.2rem; margin: 2rem 0; }
+        .auto-card { background: var(--bg-code); border: 1px solid var(--border); border-radius: 14px; padding: 1.5rem; text-align: center; transition: all 0.3s; }
+        .auto-card:hover { border-color: var(--accent-cyan); transform: translateY(-3px); }
+        .auto-card .auto-icon { font-size: 2.5rem; margin-bottom: 0.5rem; }
+        .auto-card .auto-name { font-weight: 700; color: var(--text-primary); margin-bottom: 0.3rem; }
+        .auto-card .auto-desc { font-size: 0.85rem; color: var(--text-muted); }
+        .cost-box { background: linear-gradient(135deg, rgba(0, 255, 204, 0.08), rgba(139, 92, 246, 0.08)); border: 1px solid rgba(0, 255, 204, 0.2); border-radius: 16px; padding: 2rem; margin: 2rem 0; text-align: center; }
+        .cost-box .cost-price { font-size: 3rem; font-weight: 800; background: linear-gradient(135deg, var(--accent-cyan), var(--accent-purple)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+        .progress-track { display: flex; flex-direction: column; gap: 0.8rem; margin: 2rem 0; }
+        .progress-item { display: flex; align-items: center; gap: 1rem; padding: 0.8rem 1.2rem; background: var(--bg-code); border-radius: 10px; border: 1px solid var(--border); }
+        .progress-item.done { border-color: rgba(0, 255, 204, 0.3); }
+        .progress-item.current { border-color: var(--accent-purple); background: rgba(139, 92, 246, 0.1); }
+        .progress-item .status { font-size: 1.2rem; min-width: 30px; text-align: center; }
+        .progress-item .label { flex: 1; color: var(--text-secondary); }
+        .progress-item.done .label { color: var(--text-primary); }
+        .progress-item.current .label { color: var(--accent-cyan); font-weight: 700; }
+        footer { text-align: center; padding: 3rem 2rem; margin-top: 4rem; border-top: 1px solid var(--border); color: var(--text-muted); }
+        footer a { color: var(--accent-cyan); text-decoration: none; }
+        footer a:hover { text-decoration: underline; }
+        @keyframes slideIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+        .card { animation: slideIn 0.6s ease backwards; }
+        .card:nth-child(1) { animation-delay: 0.1s; }
+        .card:nth-child(2) { animation-delay: 0.2s; }
+        .card:nth-child(3) { animation-delay: 0.3s; }
+        @media (max-width: 768px) {
+            .container { padding: 2rem 1rem; }
+            .card { padding: 1.5rem; }
+            pre { font-size: 0.8rem; }
+            table { font-size: 0.85rem; }
+            .auto-grid { grid-template-columns: 1fr 1fr; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+
+        <!-- Hero -->
+        <div class="hero">
+            <div class="hero-badge">מדריך 4 מתוך 5 · אוטומציות AI</div>
+            <h1>⚡ חמש אוטומציות AI שעובדות בשבילך 24/7</h1>
+            <p>בזמן שאתה ישן, AI מנהל לך את המיילים, החדשות, ההודעות, והעסק. עלות: $20 בחודש.</p>
+        </div>
+
+        <!-- TOC -->
+        <div class="nav">
+            <h3>📑 תוכן עניינים</h3>
+            <a href="#what">מה זה אוטומציה ולמה זה חשוב?</a>
+            <a href="#setup">הכנה — מה צריך לפני שמתחילים</a>
+            <a href="#telegram">יצירת Telegram Bot</a>
+            <a href="#morning">אוטומציה 1: תקציר בוקר יומי</a>
+            <a href="#email">אוטומציה 2: סורק מיילים חכם</a>
+            <a href="#chatbot">אוטומציה 3: בוט שעונה ללקוחות</a>
+            <a href="#alerts">אוטומציה 4: מערכת התראות</a>
+            <a href="#social">אוטומציה 5: תוכן לרשתות חברתיות</a>
+            <a href="#schedule">תזמון — שהכל ירוץ לבד</a>
+            <a href="#next">סיכום ולאן ממשיכים</a>
+        </div>
+
+        <!-- Section 1: What is Automation -->
+        <div class="card" id="what">
+            <h2>🤔 מה זה אוטומציה ולמה זה חשוב?</h2>
+
+            <h3>בשפה פשוטה</h3>
+            <p><strong>אוטומציה</strong> = משהו שעובד לבד, בלי שתצטרך לעשות כלום.</p>
+            <p>תחשוב על <strong>מכונת כביסה</strong> — שמת בגדים, לחצת כפתור, הלכת לישון. בבוקר הכל נקי.</p>
+            <p>אותו דבר בדיוק עם AI — מגדיר פעם אחת, ואז זה <strong>עובד כל יום לבד</strong>.</p>
+
+            <h3>למה זה חשוב? (מספרים אמיתיים)</h3>
+            <ul>
+                <li><strong>12-20 שעות בשבוע</strong> — כמה עסקים חוסכים עם אוטומציות בסיסיות</li>
+                <li><strong>68%</strong> מהעסקים הקטנים בארה"ב כבר משתמשים ב-AI (2026)</li>
+                <li><strong>ROI של 200-500%</strong> על השקעה באוטומציה</li>
+            </ul>
+            <p class="info"><strong>כל יום שאתה עושה ידנית מה שמכונה יכולה לעשות — אתה מפסיד כסף וזמן.</strong></p>
+
+            <h3>מה הולכים לבנות?</h3>
+            <div class="auto-grid">
+                <div class="auto-card">
+                    <div class="auto-icon">🌅</div>
+                    <div class="auto-name">תקציר בוקר</div>
+                    <div class="auto-desc">חדשות AI → טלגרם כל בוקר ב-6:30</div>
+                </div>
+                <div class="auto-card">
+                    <div class="auto-icon">📧</div>
+                    <div class="auto-name">סורק מיילים</div>
+                    <div class="auto-desc">Gmail → סיווג → דוח ב-8:00</div>
+                </div>
+                <div class="auto-card">
+                    <div class="auto-icon">💬</div>
+                    <div class="auto-name">בוט AI</div>
+                    <div class="auto-desc">עונה ללקוחות 24/7</div>
+                </div>
+                <div class="auto-card">
+                    <div class="auto-icon">🔔</div>
+                    <div class="auto-name">התראות</div>
+                    <div class="auto-desc">מזהה תקלות באתר ומתריע</div>
+                </div>
+                <div class="auto-card">
+                    <div class="auto-icon">📱</div>
+                    <div class="auto-name">תוכן חברתי</div>
+                    <div class="auto-desc">טיוטות פוסטים כל בוקר</div>
+                </div>
+            </div>
+
+            <div class="cost-box">
+                <div class="cost-price">$15-20/חודש</div>
+                <p style="margin-top:0.5rem;">פחות מכוס קפה ביום — ובתמורה עוזר שעובד 24/7</p>
+            </div>
+        </div>
+
+        <!-- Section 2: Setup -->
+        <div class="card" id="setup">
+            <h2>🛠️ הכנה — מה צריך לפני שמתחילים</h2>
+
+            <h3>רשימת דרישות</h3>
+            <ul>
+                <li>✅ <strong>Python 3.11</strong> מותקן — <code>brew install python@3.11</code></li>
+                <li>✅ <strong>Claude Code</strong> מותקן — <code>npm install -g @anthropic-ai/claude-code</code></li>
+                <li>✅ <strong>חשבון Telegram</strong> — חינמי, מתקינים באפסטור</li>
+                <li>✅ <strong>חשבון Gmail</strong> — כנראה כבר יש לך</li>
+                <li>✅ <strong>מפתח Anthropic API</strong> — console.anthropic.com ($5 מינימום)</li>
+            </ul>
+
+            <h3>יצירת מבנה הפרויקט</h3>
+            <pre><code>mkdir ~/Desktop/projects/my-automations
+cd ~/Desktop/projects/my-automations
+mkdir morning-briefing email-scanner chatbot alerts social-content shared</code></pre>
+            <p>יצרנו תיקייה לכל אוטומציה + תיקיית <code>shared</code> לקוד משותף.</p>
+
+            <h3>סביבה וירטואלית (Virtual Environment)</h3>
+            <pre><code>python3 -m venv venv
+source venv/bin/activate
+pip install requests python-dotenv anthropic</code></pre>
+            <p><strong>מה זה venv?</strong> כמו חדר נפרד שבו מתקינים כלים — ככה הם לא מבלגנים את שאר המחשב.</p>
+            <p class="success">אם רואים <code>(venv)</code> בצד שמאל של הטרמינל — עובד!</p>
+
+            <h3>קובץ סודות (.env)</h3>
+            <p>יוצרים קובץ <code>.env</code> בתיקייה הראשית:</p>
+            <pre><code>TELEGRAM_BOT_TOKEN=your_token_here
+TELEGRAM_CHAT_ID=your_chat_id_here
+ANTHROPIC_API_KEY=your_key_here
+GMAIL_ADDRESS=your@gmail.com
+GMAIL_APP_PASSWORD=xxxx xxxx xxxx xxxx</code></pre>
+            <p class="warning"><strong>קובץ .env מכיל סיסמאות!</strong> לעולם אל תשתף אותו או תעלה ל-GitHub.</p>
+        </div>
+
+        <!-- Section 3: Telegram Bot -->
+        <div class="card" id="telegram">
+            <h2>🤖 יצירת Telegram Bot — השלב הראשון</h2>
+            <p>כל 5 האוטומציות שולחות תוצאות ל-Telegram, אז זה הדבר הראשון שמגדירים.</p>
+
+            <h3>למה Telegram ולא WhatsApp?</h3>
+            <table>
+                <tr><th>תכונה</th><th>Telegram</th><th>WhatsApp</th></tr>
+                <tr><td>API</td><td>✅ חינמי לגמרי</td><td>❌ עולה כסף ($0.05/הודעה)</td></tr>
+                <tr><td>קושי</td><td>✅ פשוט מאוד</td><td>❌ מסובך (Meta Business)</td></tr>
+                <tr><td>הגבלות</td><td>✅ ללא הגבלה</td><td>❌ 1,000 הודעות/יום</td></tr>
+                <tr><td>סיכום</td><td><strong>מתחילים פה!</strong></td><td>אולי בהמשך</td></tr>
+            </table>
+
+            <h3>יצירת בוט צעד-אחר-צעד</h3>
+            <h4>שלב 1: פתח Telegram וחפש @BotFather</h4>
+            <ol>
+                <li>פתח את Telegram (אפליקציה או web.telegram.org)</li>
+                <li>חפש <code>@BotFather</code> בחיפוש</li>
+                <li>שלח: <code>/newbot</code></li>
+                <li>בחר שם: למשל <strong>"My AI Assistant"</strong></li>
+                <li>בחר username: למשל <strong>my_ai_assistant_bot</strong></li>
+                <li>תקבל <strong>Token</strong> — משהו כזה: <code>1234567890:ABCdefGHIjklMNO...</code></li>
+            </ol>
+            <p class="warning"><strong>שמור את ה-Token!</strong> זו הסיסמה של הבוט שלך. אל תשתף.</p>
+
+            <h4>שלב 2: מצא את ה-Chat ID שלך</h4>
+            <ol>
+                <li>שלח הודעה כלשהי לבוט שלך בטלגרם</li>
+                <li>פתח בדפדפן:<br><code>https://api.telegram.org/bot&lt;TOKEN&gt;/getUpdates</code></li>
+                <li>חפש: <code>"chat":{"id":XXXXXXX}</code> — זה ה-Chat ID שלך</li>
+            </ol>
+
+            <h4>שלב 3: בדיקה!</h4>
+            <pre><code>curl "https://api.telegram.org/bot&lt;TOKEN&gt;/sendMessage?chat_id=&lt;CHAT_ID&gt;&amp;text=שלום!+הבוט+עובד!+🎉"</code></pre>
+            <p class="success"><strong>קיבלת הודעה בטלגרם? מעולה!</strong> עכשיו יש לך צינור להודעות אוטומטיות.</p>
+
+            <h4>שלב 4: קוד שליחה משותף</h4>
+            <p>יוצרים קובץ <code>shared/telegram_sender.py</code> שכל האוטומציות ישתמשו בו:</p>
+            <pre><code># shared/telegram_sender.py
+# מודול משותף לשליחת הודעות לטלגרם
+
+import requests
+
+def send_message(token, chat_id, text):
+    """שולח הודעת טקסט לטלגרם"""
+    url = f"https://api.telegram.org/bot{token}/sendMessage"
+    data = {
+        "chat_id": chat_id,
+        "text": text,
+        "parse_mode": "HTML"       # תומך ב-bold, italic, קישורים
+    }
+    response = requests.post(url, data=data)
+    return response.json()
+
+def send_audio(token, chat_id, audio_path, caption=""):
+    """שולח קובץ אודיו לטלגרם"""
+    url = f"https://api.telegram.org/bot{token}/sendAudio"
+    with open(audio_path, "rb") as audio:
+        files = {"audio": audio}
+        data = {"chat_id": chat_id, "caption": caption}
+        response = requests.post(url, data=data, files=files)
+    return response.json()</code></pre>
+            <p>וגם קובץ <code>shared/__init__.py</code> ריק (כדי ש-Python ידע שזו תיקיית מודול):</p>
+            <pre><code>touch shared/__init__.py</code></pre>
+        </div>
+
+        <!-- Section 4: Morning Briefing -->
+        <div class="card" id="morning">
+            <h2>🌅 אוטומציה 1: תקציר בוקר יומי</h2>
+            <p><span class="badge">⏰ 06:30</span> <span class="badge">יומי</span> <span class="badge">חינמי</span></p>
+
+            <h3>מה זה עושה?</h3>
+            <p>כל בוקר ב-6:30, הסקריפט:</p>
+            <ol>
+                <li>סורק את <strong>HackerNews</strong> — אתר החדשות הגדול של עולם הטכנולוגיה</li>
+                <li>מסנן רק כתבות על <strong>AI, Claude, GPT, LLM</strong></li>
+                <li>יוצר סיכום יפה עם קישורים</li>
+                <li>שולח לטלגרם — קראת תוך 30 שניות!</li>
+            </ol>
+
+            <h3>איך זה עובד (ארכיטקטורה)</h3>
+            <div class="diagram">⏰ 06:30 — המחשב מפעיל את הסקריפט
+         ↓
+📰 News Scanner
+  ├─ HackerNews API (חינמי, בלי הרשמה)
+  └─ מילות מפתח: ai, claude, gpt, llm, anthropic
+         ↓
+🔍 סינון — רק 5 הכתבות הכי מעניינות
+         ↓
+📱 שליחה לטלגרם
+  └─ סיכום עם קישורים ודירוג ⭐</div>
+
+            <h3>הקוד המלא</h3>
+            <pre><code># morning-briefing/run.py
+# תקציר בוקר יומי — סורק חדשות AI ושולח לטלגרם
+
+import requests  # ספרייה שיודעת "לדבר" עם אתרים
+import os        # גישה למשתני סביבה (סיסמאות)
+from dotenv import load_dotenv  # טוען סיסמאות מקובץ .env
+
+# טוען את הסיסמאות
+load_dotenv()
+TOKEN = os.getenv("TELEGRAM_BOT_TOKEN")
+CHAT_ID = os.getenv("TELEGRAM_CHAT_ID")
+
+def get_hacker_news():
+    """
+    מביא את הכתבות הכי פופולריות מ-HackerNews
+    ומסנן רק כתבות על AI
+    """
+    # API של HackerNews — חינמי, בלי מפתח
+    url = "https://hacker-news.firebaseio.com/v0/topstories.json"
+    response = requests.get(url)
+    story_ids = response.json()[:15]  # 15 הכתבות הראשונות
+
+    stories = []
+    # מילים שמעניינות אותנו
+    keywords = ["ai", "claude", "gpt", "llm", "anthropic",
+                "openai", "gemini", "machine learning"]
+
+    for story_id in story_ids:
+        # מביא פרטים על כל כתבה
+        story_url = f"https://hacker-news.firebaseio.com/v0/item/{story_id}.json"
+        story = requests.get(story_url).json()
+        title = story.get("title", "").lower()
+
+        # בודק אם הכתבה קשורה ל-AI
+        if any(keyword in title for keyword in keywords):
+            stories.append({
+                "title": story.get("title"),
+                "url": story.get("url", ""),
+                "score": story.get("score", 0)
+            })
+
+    return stories[:5]  # מחזיר עד 5 כתבות
+
+def send_briefing():
+    """יוצר ושולח את הסיכום היומי"""
+    stories = get_hacker_news()
+
+    if not stories:
+        message = "🌅 &lt;b&gt;בוקר טוב!&lt;/b&gt;\n\nאין חדשות AI מעניינות היום. יום שקט! 😌"
+    else:
+        message = "🌅 &lt;b&gt;תקציר בוקר — חדשות AI&lt;/b&gt;\n\n"
+        for i, story in enumerate(stories, 1):
+            message += f"{i}. &lt;a href='{story['url']}'&gt;{story['title']}&lt;/a&gt;\n"
+            message += f"   ⭐ {story['score']} נקודות\n\n"
+        message += "☕ יום פרודוקטיבי!"
+
+    # שולח לטלגרם
+    url = f"https://api.telegram.org/bot{TOKEN}/sendMessage"
+    requests.post(url, data={
+        "chat_id": CHAT_ID,
+        "text": message,
+        "parse_mode": "HTML",
+        "disable_web_page_preview": True
+    })
+    print("✅ תקציר בוקר נשלח!")
+
+# נקודת הכניסה — כשמריצים את הקובץ
+if __name__ == "__main__":
+    send_briefing()</code></pre>
+
+            <h3>מה כל שורה עושה?</h3>
+            <ul>
+                <li><code>import requests</code> — מייבא ספרייה שיודעת לגשת לאינטרנט</li>
+                <li><code>load_dotenv()</code> — טוען סיסמאות מקובץ .env</li>
+                <li><code>requests.get(url)</code> — שולח בקשה לאתר ומקבל תשובה</li>
+                <li><code>.json()</code> — ממיר את התשובה לפורמט שנוח לעבוד איתו</li>
+                <li><code>any(keyword in title)</code> — בודק אם מילת מפתח מופיעה בכותרת</li>
+            </ul>
+
+            <h3>בדיקה!</h3>
+            <pre><code>cd ~/Desktop/projects/my-automations
+./venv/bin/python morning-briefing/run.py</code></pre>
+            <p class="success"><strong>בדוק את הטלגרם!</strong> אמור לראות סיכום חדשות AI 🌅</p>
+        </div>
+
+        <!-- Section 5: Email Scanner -->
+        <div class="card" id="email">
+            <h2>📧 אוטומציה 2: סורק מיילים חכם</h2>
+            <p><span class="badge">⏰ 08:00</span> <span class="badge">יומי</span> <span class="badge">חינמי</span></p>
+
+            <h3>מה זה עושה?</h3>
+            <ol>
+                <li>מתחבר ל-Gmail שלך</li>
+                <li>קורא מיילים שלא נקראו ב-24 השעות האחרונות</li>
+                <li>מסווג: 🔴 דחוף | 🟡 פעולה נדרשת | 🟢 רגיל</li>
+                <li>שולח דוח לטלגרם</li>
+            </ol>
+
+            <h3>ארכיטקטורה</h3>
+            <div class="diagram">⏰ 08:00 — כל בוקר
+         ↓
+📧 IMAP — מתחבר ל-Gmail (בלי OAuth מסובך!)
+  └─ קורא הודעות שלא נקראו
+         ↓
+🧠 מסווג לפי מילות מפתח:
+  ├─ 🔴 דחוף: "urgent", "ASAP", "דחוף", "מיידי"
+  ├─ 🟡 פעולה: "please reply", "אשר", "חתום"
+  └─ 🟢 רגיל: כל השאר
+         ↓
+📱 דוח לטלגרם
+  └─ "🔴 3 דחוף | 🟡 7 פעולה | 🟢 15 רגיל"</div>
+
+            <h3>הגדרת App Password ב-Gmail</h3>
+            <p><strong>App Password</strong> = סיסמה מיוחדת שגוגל יוצר — לא הסיסמה הרגילה שלך!</p>
+            <ol>
+                <li>לך ל-<strong>myaccount.google.com</strong> → אבטחה</li>
+                <li>ודא ש<strong>אימות דו-שלבי (2FA)</strong> מופעל</li>
+                <li>חפש <strong>"App Passwords"</strong> (סיסמאות לאפליקציות)</li>
+                <li>צור סיסמת אפליקציה חדשה — בחר "Mail"</li>
+                <li>העתק את 16 התווים שקיבלת</li>
+                <li>הוסף ל-.env: <code>GMAIL_APP_PASSWORD=xxxx xxxx xxxx xxxx</code></li>
+            </ol>
+            <p class="warning"><strong>App Password ≠ הסיסמה הרגילה.</strong> זו סיסמה נפרדת שגוגל יוצר בשבילך.</p>
+
+            <h3>הקוד המלא</h3>
+            <pre><code># email-scanner/run.py
+# סורק מיילים חכם — קורא Gmail, מסווג, ושולח דוח לטלגרם
+
+import imaplib    # ספרייה לחיבור מיילים (IMAP)
+import email      # ספרייה לפענוח מיילים
+from email.header import decode_header
+import os
+import requests
+from dotenv import load_dotenv
+from datetime import datetime
+
+load_dotenv()
+TOKEN = os.getenv("TELEGRAM_BOT_TOKEN")
+CHAT_ID = os.getenv("TELEGRAM_CHAT_ID")
+EMAIL_ADDR = os.getenv("GMAIL_ADDRESS")
+PASSWORD = os.getenv("GMAIL_APP_PASSWORD")
+
+def scan_emails():
+    """מתחבר ל-Gmail וסורק מיילים לא נקראים"""
+
+    # מתחבר לשרת Gmail עם SSL (מאובטח)
+    mail = imaplib.IMAP4_SSL("imap.gmail.com")
+    mail.login(EMAIL_ADDR, PASSWORD)
+    mail.select("inbox")  # נכנס לתיבת הדואר
+
+    # מחפש הודעות שלא נקראו
+    status, messages = mail.search(None, "UNSEEN")
+    email_ids = messages[0].split()
+
+    # 3 רשימות — לכל רמת דחיפות
+    urgent = []    # 🔴
+    action = []    # 🟡
+    normal = []    # 🟢
+
+    # מילים שמזהות דחיפות
+    urgent_words = ["urgent", "asap", "דחוף", "חירום", "מיידי", "critical"]
+    action_words = ["please reply", "אשר", "חתום", "approve",
+                    "action required", "respond", "בבקשה"]
+
+    # סורק את 20 המיילים האחרונים שלא נקראו
+    for eid in email_ids[-20:]:
+        status, msg_data = mail.fetch(eid, "(RFC822)")
+        msg = email.message_from_bytes(msg_data[0][1])
+
+        # מפענח את הנושא (כולל עברית)
+        subject = decode_header(msg["Subject"])[0][0]
+        if isinstance(subject, bytes):
+            subject = subject.decode(errors="ignore")
+
+        sender = msg.get("From", "")
+        entry = f"• {subject} ({sender.split('&lt;')[0].strip()})"
+        subject_lower = subject.lower()
+
+        # מסווג לפי מילות מפתח
+        if any(w in subject_lower for w in urgent_words):
+            urgent.append(entry)
+        elif any(w in subject_lower for w in action_words):
+            action.append(entry)
+        else:
+            normal.append(entry)
+
+    mail.logout()
+    return urgent, action, normal
+
+def send_report():
+    """יוצר ושולח דוח מיילים לטלגרם"""
+    urgent, action, normal = scan_emails()
+    now = datetime.now().strftime("%d/%m %H:%M")
+
+    message = f"📧 &lt;b&gt;דוח מיילים — {now}&lt;/b&gt;\n\n"
+
+    if urgent:
+        message += f"🔴 &lt;b&gt;דחוף ({len(urgent)}):&lt;/b&gt;\n"
+        message += "\n".join(urgent) + "\n\n"
+
+    if action:
+        message += f"🟡 &lt;b&gt;פעולה נדרשת ({len(action)}):&lt;/b&gt;\n"
+        message += "\n".join(action) + "\n\n"
+
+    message += f"🟢 &lt;b&gt;רגיל:&lt;/b&gt; {len(normal)} הודעות\n\n"
+    total = len(urgent) + len(action) + len(normal)
+    message += f"📊 סה\"כ: {total} מיילים חדשים"
+
+    requests.post(f"https://api.telegram.org/bot{TOKEN}/sendMessage",
+        data={"chat_id": CHAT_ID, "text": message, "parse_mode": "HTML"})
+    print("✅ דוח מיילים נשלח!")
+
+if __name__ == "__main__":
+    send_report()</code></pre>
+
+            <h3>בדיקה</h3>
+            <pre><code>./venv/bin/python email-scanner/run.py</code></pre>
+            <p class="success"><strong>קיבלת דוח בטלגרם?</strong> עכשיו אתה יודע בדיוק מה ממתין לך במייל 📧</p>
+        </div>
+
+        <!-- Section 6: Chatbot -->
+        <div class="card" id="chatbot">
+            <h2>💬 אוטומציה 3: בוט Telegram שעונה ללקוחות</h2>
+            <p><span class="badge">24/7</span> <span class="badge">Claude AI</span> <span class="badge">~$5/חודש</span></p>
+
+            <h3>מה זה עושה?</h3>
+            <p>לקוח שולח הודעה לבוט שלך → <strong>Claude AI עונה</strong> בעברית, בנחמדות, ובמקצועיות. 24 שעות ביממה.</p>
+
+            <h3>דוגמאות שימוש</h3>
+            <ul>
+                <li>👤 "מה שעות הפעילות?" → 🤖 "אנחנו פתוחים א'-ה' 9:00-18:00..."</li>
+                <li>👤 "כמה עולה?" → 🤖 "המחירון שלנו מתחיל מ-..."</li>
+                <li>👤 "אני רוצה לקבוע פגישה" → 🤖 "אשמח! מתי נוח לך?..."</li>
+            </ul>
+
+            <h3>ארכיטקטורה</h3>
+            <div class="diagram">👤 לקוח שולח הודעה לבוט בטלגרם
+         ↓
+🤖 Telegram Bot API — מקבל את ההודעה
+         ↓
+🧠 Claude API — חושב על תשובה
+  └─ System prompt: "אתה נציג שירות של [העסק]"
+         ↓
+💬 שולח תשובה ללקוח בטלגרם</div>
+
+            <h3>הקוד המלא</h3>
+            <pre><code># chatbot/run.py
+# בוט טלגרם חכם — עונה ללקוחות עם Claude AI
+
+import requests
+import os
+import anthropic  # ספריית Claude API
+from dotenv import load_dotenv
+
+load_dotenv()
+TOKEN = os.getenv("TELEGRAM_BOT_TOKEN")
+
+# יוצר חיבור ל-Claude API
+client = anthropic.Anthropic(api_key=os.getenv("ANTHROPIC_API_KEY"))
+
+# ========================================
+# 👇 התאם אישית את ה-prompt לעסק שלך!
+# ========================================
+SYSTEM_PROMPT = """אתה עוזר וירטואלי של [שם העסק שלך].
+
+מידע על העסק:
+- שעות פעילות: א'-ה' 9:00-18:00
+- טלפון: 050-1234567
+- כתובת: תל אביב, רחוב דיזנגוף 100
+- שירותים: [תתאר את השירותים שלך כאן]
+- מחירים: [תוסיף מחירון בסיסי]
+
+כללים:
+- ענה תמיד בעברית
+- תהיה נחמד, מקצועי, ותמציתי
+- תשובות קצרות — 2-3 משפטים מקסימום
+- אם לא יודע תשובה — אמור "אעביר לנציג אנושי"
+- אל תמציא מידע שלא נתתי לך
+"""
+
+def get_ai_response(user_message):
+    """שולח הודעה ל-Claude ומקבל תשובה"""
+    response = client.messages.create(
+        model="claude-sonnet-4-20250514",
+        max_tokens=500,
+        system=SYSTEM_PROMPT,
+        messages=[{"role": "user", "content": user_message}]
+    )
+    return response.content[0].text
+
+def get_updates(offset=None):
+    """מקבל הודעות חדשות מטלגרם"""
+    url = f"https://api.telegram.org/bot{TOKEN}/getUpdates"
+    params = {"timeout": 30, "offset": offset}
+    response = requests.get(url, params=params)
+    return response.json().get("result", [])
+
+def send_reply(chat_id, text):
+    """שולח תשובה לטלגרם"""
+    url = f"https://api.telegram.org/bot{TOKEN}/sendMessage"
+    requests.post(url, data={"chat_id": chat_id, "text": text})
+
+def run_bot():
+    """
+    מפעיל את הבוט בלופ אינסופי.
+    ממתין להודעה → שולח ל-Claude → מחזיר תשובה.
+    """
+    print("🤖 הבוט עובד! לחץ Ctrl+C כדי לעצור.")
+    offset = None
+
+    while True:
+        # ממתין להודעות חדשות (long polling)
+        updates = get_updates(offset)
+
+        for update in updates:
+            offset = update["update_id"] + 1
+
+            # בודק שיש הודעת טקסט
+            if "message" in update and "text" in update["message"]:
+                chat_id = update["message"]["chat"]["id"]
+                user_text = update["message"]["text"]
+                user_name = update["message"]["from"].get("first_name", "")
+
+                print(f"📩 {user_name}: {user_text}")
+
+                # מקבל תשובה מ-Claude AI
+                ai_response = get_ai_response(user_text)
+
+                # שולח תשובה ללקוח
+                send_reply(chat_id, ai_response)
+                print(f"🤖 → {ai_response[:60]}...")
+
+if __name__ == "__main__":
+    run_bot()</code></pre>
+
+            <p class="info"><strong>טיפ:</strong> תחליף את כל מה שבסוגריים מרובעים [כמו זה] במידע על העסק שלך!</p>
+
+            <h3>בדיקה</h3>
+            <pre><code>./venv/bin/python chatbot/run.py</code></pre>
+            <p>עכשיו שלח הודעה לבוט שלך בטלגרם — הוא יענה עם AI!</p>
+            <p class="success"><strong>יש לך בוט שירות לקוחות חכם שעובד 24/7!</strong> 💬</p>
+        </div>
+
+        <!-- Section 7: Alerts -->
+        <div class="card" id="alerts">
+            <h2>🔔 אוטומציה 4: מערכת התראות</h2>
+            <p><span class="badge">כל 15 דק'</span> <span class="badge">חינמי</span> <span class="badge">שקט כשהכל תקין</span></p>
+
+            <h3>מה זה עושה?</h3>
+            <p>בודק שהאתרים שלך עובדים. אם משהו נפל — <strong>מתריע מיד בטלגרם</strong>. אם הכל תקין — שקט.</p>
+
+            <h3>מה הוא מזהה?</h3>
+            <ul>
+                <li>🔴 <strong>אתר לא מגיב</strong> — ConnectionError</li>
+                <li>🐌 <strong>אתר איטי מדי</strong> — Timeout (יותר מ-10 שניות)</li>
+                <li>⚠️ <strong>שגיאת שרת</strong> — Status code 500, 502, 503</li>
+                <li>✅ <strong>הכל תקין</strong> — דוח רגוע פעם ביום (08:00)</li>
+            </ul>
+
+            <h3>הקוד המלא</h3>
+            <pre><code># alerts/monitor.py
+# מערכת ניטור אתרים — בודק כל 15 דק', מתריע על תקלות
+
+import requests
+import os
+from dotenv import load_dotenv
+from datetime import datetime
+
+load_dotenv()
+TOKEN = os.getenv("TELEGRAM_BOT_TOKEN")
+CHAT_ID = os.getenv("TELEGRAM_CHAT_ID")
+
+# ========================================
+# 👇 הוסף את האתרים שלך כאן!
+# ========================================
+WEBSITES = [
+    {"name": "האתר שלי",    "url": "https://your-website.com"},
+    {"name": "חנות אונליין", "url": "https://your-shop.com"},
+    {"name": "בלוג",         "url": "https://your-blog.com"},
+]
+
+def check_websites():
+    """בודק כל אתר ברשימה ומחזיר בעיות"""
+    problems = []
+
+    for site in WEBSITES:
+        try:
+            # מנסה לגשת לאתר (timeout של 10 שניות)
+            response = requests.get(site["url"], timeout=10)
+
+            if response.status_code != 200:
+                problems.append(
+                    f"⚠️ {site['name']} — status {response.status_code}"
+                )
+
+        except requests.exceptions.Timeout:
+            problems.append(f"🐌 {site['name']} — איטי מדי! (timeout)")
+
+        except requests.exceptions.ConnectionError:
+            problems.append(f"🔴 {site['name']} — לא מגיב!")
+
+        except Exception as e:
+            problems.append(f"❓ {site['name']} — שגיאה: {str(e)}")
+
+    return problems
+
+def send_alert(problems):
+    """שולח התראה רק אם יש בעיה (או דוח בוקר פעם ביום)"""
+    now = datetime.now().strftime("%H:%M")
+
+    if problems:
+        # יש בעיה! שולח מיד
+        message = f"🚨 &lt;b&gt;התראה — {now}&lt;/b&gt;\n\n"
+        message += "\n".join(problems)
+        message += "\n\n⚡ טפל בזה!"
+    elif datetime.now().hour == 8:
+        # 08:00 — דוח יומי: הכל תקין
+        message = f"✅ &lt;b&gt;ניטור — {now}&lt;/b&gt;\n\nכל האתרים עובדים תקין! 🎉"
+    else:
+        # הכל תקין ולא 08:00 — לא שולח כלום
+        return
+
+    requests.post(f"https://api.telegram.org/bot{TOKEN}/sendMessage",
+        data={"chat_id": CHAT_ID, "text": message, "parse_mode": "HTML"})
+
+if __name__ == "__main__":
+    problems = check_websites()
+    send_alert(problems)</code></pre>
+
+            <p class="info"><strong>שימו לב:</strong> האוטומציה הזו "שקטה" — היא לא מציקה כשהכל תקין. רק מתריעה כשיש בעיה!</p>
+
+            <h3>בדיקה</h3>
+            <pre><code>./venv/bin/python alerts/monitor.py</code></pre>
+            <p class="success"><strong>עובד!</strong> עכשיו תדע מיד אם אתר נפל — גם ב-3 בלילה 🔔</p>
+        </div>
+
+        <!-- Section 8: Social Content -->
+        <div class="card" id="social">
+            <h2>📱 אוטומציה 5: תוכן אוטומטי לרשתות חברתיות</h2>
+            <p><span class="badge">⏰ 09:00</span> <span class="badge">יומי</span> <span class="badge">Claude AI</span></p>
+
+            <h3>מה זה עושה?</h3>
+            <ol>
+                <li>מוצא נושא טרנדי מ-HackerNews</li>
+                <li>Claude AI כותב 3 טיוטות פוסטים בעברית</li>
+                <li>שולח לטלגרם — בוחר, עורך, ומפרסם!</li>
+            </ol>
+
+            <h3>ארכיטקטורה</h3>
+            <div class="diagram">⏰ 09:00 — כל בוקר
+         ↓
+🔍 מוצא נושא טרנדי (HackerNews)
+         ↓
+🧠 Claude AI — כותב 3 פוסטים בעברית
+  ├─ פוסט 1: לינקדאין (מקצועי)
+  ├─ פוסט 2: טוויטר (קצר וקליט)
+  └─ פוסט 3: כללי (אינסטגרם/פייסבוק)
+         ↓
+📱 שולח טיוטות לטלגרם
+  └─ אתה בוחר, עורך, ומפרסם!</div>
+
+            <h3>הקוד המלא</h3>
+            <pre><code># social-content/run.py
+# מייצר טיוטות פוסטים יומיות מנושאים טרנדיים
+
+import requests
+import os
+import anthropic
+from dotenv import load_dotenv
+
+load_dotenv()
+TOKEN = os.getenv("TELEGRAM_BOT_TOKEN")
+CHAT_ID = os.getenv("TELEGRAM_CHAT_ID")
+client = anthropic.Anthropic(api_key=os.getenv("ANTHROPIC_API_KEY"))
+
+def get_trending_topic():
+    """מביא את הנושא הכי פופולרי מ-HackerNews"""
+    url = "https://hacker-news.firebaseio.com/v0/topstories.json"
+    story_ids = requests.get(url).json()
+    # בוחר את הכתבה הראשונה
+    story = requests.get(
+        f"https://hacker-news.firebaseio.com/v0/item/{story_ids[0]}.json"
+    ).json()
+    return story.get("title", "חדשות טכנולוגיה")
+
+def generate_posts(topic):
+    """Claude AI כותב 3 פוסטים על הנושא"""
+    response = client.messages.create(
+        model="claude-sonnet-4-20250514",
+        max_tokens=1000,
+        messages=[{
+            "role": "user",
+            "content": f"""כתוב 3 פוסטים קצרים בעברית על הנושא: {topic}
+
+כל פוסט:
+- 2-3 משפטים מקסימום
+- כולל אימוג'י רלוונטי אחד בהתחלה
+- מתאים לפרסום ברשתות חברתיות
+- טון: מקצועי אבל נגיש ואנושי
+- כולל hashtag אחד רלוונטי בסוף
+
+פורמט:
+📝 פוסט 1 (לינקדאין):
+...
+
+🐦 פוסט 2 (טוויטר):
+...
+
+📸 פוסט 3 (כללי):
+..."""
+        }]
+    )
+    return response.content[0].text
+
+def send_drafts():
+    """שולח את הטיוטות לטלגרם"""
+    topic = get_trending_topic()
+    posts = generate_posts(topic)
+
+    message = f"📱 &lt;b&gt;טיוטות פוסטים — היום&lt;/b&gt;\n\n"
+    message += f"📌 נושא: {topic}\n\n"
+    message += posts
+    message += "\n\n✏️ בחר פוסט, ערוך אם צריך, ופרסם!"
+
+    requests.post(f"https://api.telegram.org/bot{TOKEN}/sendMessage",
+        data={"chat_id": CHAT_ID, "text": message, "parse_mode": "HTML"})
+    print("✅ טיוטות פוסטים נשלחו!")
+
+if __name__ == "__main__":
+    send_drafts()</code></pre>
+
+            <h3>בדיקה</h3>
+            <pre><code>./venv/bin/python social-content/run.py</code></pre>
+            <p class="success"><strong>3 פוסטים מוכנים בטלגרם!</strong> פשוט בוחר, עורך קצת, ומפרסם 📱</p>
+        </div>
+
+        <!-- Section 9: Scheduling -->
+        <div class="card" id="schedule">
+            <h2>⏰ תזמון — שהכל ירוץ לבד</h2>
+            <p>עכשיו נגרום לכל האוטומציות לרוץ <strong>אוטומטית</strong> — בלי שתצטרך להריץ כלום.</p>
+
+            <h3>מה זה launchd?</h3>
+            <p><strong>launchd</strong> (לאנצ'ד) = מערכת תזמון של Mac. כמו שעון מעורר למחשב — "תריץ את הסקריפט הזה כל בוקר ב-6:30".</p>
+
+            <h3>לוח זמנים</h3>
+            <table>
+                <tr><th>אוטומציה</th><th>זמן</th><th>תדירות</th><th>סוג</th></tr>
+                <tr><td>🌅 תקציר בוקר</td><td>06:30</td><td>כל יום</td><td>launchd</td></tr>
+                <tr><td>📧 סורק מיילים</td><td>08:00</td><td>כל יום</td><td>launchd</td></tr>
+                <tr><td>💬 צ'אטבוט</td><td>24/7</td><td>רציף</td><td>screen/tmux</td></tr>
+                <tr><td>🔔 התראות</td><td>כל 15 דק'</td><td>96x/יום</td><td>launchd</td></tr>
+                <tr><td>📱 תוכן חברתי</td><td>09:00</td><td>כל יום</td><td>launchd</td></tr>
+            </table>
+
+            <h3>דוגמה: תזמון תקציר בוקר</h3>
+            <p>יוצרים קובץ <code>com.myauto.morning.plist</code>:</p>
+            <pre><code>&lt;?xml version="1.0" encoding="UTF-8"?&gt;
+&lt;!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN"
+  "http://www.apple.com/DTDs/PropertyList-1.0.dtd"&gt;
+&lt;plist version="1.0"&gt;
+&lt;dict&gt;
+    &lt;key&gt;Label&lt;/key&gt;
+    &lt;string&gt;com.myauto.morning&lt;/string&gt;
+
+    &lt;key&gt;ProgramArguments&lt;/key&gt;
+    &lt;array&gt;
+        &lt;string&gt;/Users/YOUR_NAME/Desktop/projects/my-automations/venv/bin/python&lt;/string&gt;
+        &lt;string&gt;/Users/YOUR_NAME/Desktop/projects/my-automations/morning-briefing/run.py&lt;/string&gt;
+    &lt;/array&gt;
+
+    &lt;key&gt;StartCalendarInterval&lt;/key&gt;
+    &lt;dict&gt;
+        &lt;key&gt;Hour&lt;/key&gt;
+        &lt;integer&gt;6&lt;/integer&gt;
+        &lt;key&gt;Minute&lt;/key&gt;
+        &lt;integer&gt;30&lt;/integer&gt;
+    &lt;/dict&gt;
+
+    &lt;key&gt;StandardOutPath&lt;/key&gt;
+    &lt;string&gt;/tmp/morning-briefing.log&lt;/string&gt;
+    &lt;key&gt;StandardErrorPath&lt;/key&gt;
+    &lt;string&gt;/tmp/morning-briefing-error.log&lt;/string&gt;
+
+    &lt;key&gt;EnvironmentVariables&lt;/key&gt;
+    &lt;dict&gt;
+        &lt;key&gt;PATH&lt;/key&gt;
+        &lt;string&gt;/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin&lt;/string&gt;
+    &lt;/dict&gt;
+&lt;/dict&gt;
+&lt;/plist&gt;</code></pre>
+            <p class="warning"><strong>חשוב!</strong> החלף <code>YOUR_NAME</code> בשם המשתמש שלך ב-Mac.</p>
+
+            <h3>התקנה</h3>
+            <pre><code># מעתיק את הקובץ לתיקיית התזמון של Mac
+cp com.myauto.morning.plist ~/Library/LaunchAgents/
+
+# טוען — עכשיו המחשב יודע להריץ את זה כל בוקר
+launchctl load ~/Library/LaunchAgents/com.myauto.morning.plist
+
+# בדיקה שזה נטען
+launchctl list | grep myauto</code></pre>
+            <p class="success"><strong>רואה את השורה? מעולה!</strong> מחר ב-6:30 תקבל תקציר אוטומטית.</p>
+
+            <h3>הצ'אטבוט — ריצה רציפה 24/7</h3>
+            <p>הצ'אטבוט שונה — הוא צריך לרוץ <strong>כל הזמן</strong>, לא בזמנים קבועים. הפתרון:</p>
+            <pre><code># מתקין screen (אם לא מותקן)
+brew install screen
+
+# מפעיל את הבוט ברקע
+screen -S chatbot ./venv/bin/python chatbot/run.py
+
+# לצאת מהמסך בלי לסגור: Ctrl+A, אז D
+# לחזור: screen -r chatbot</code></pre>
+            <p><strong>מה זה screen?</strong> כמו חלון נסתר — הבוט רץ שם גם אם סוגרים את הטרמינל.</p>
+        </div>
+
+        <!-- Section 10: Summary -->
+        <div class="card" id="next">
+            <h2>🗺️ סיכום ולאן ממשיכים</h2>
+
+            <h3>מה בנינו!</h3>
+            <table>
+                <tr><th>אוטומציה</th><th>סטטוס</th><th>עלות</th></tr>
+                <tr><td>🌅 תקציר בוקר — חדשות AI כל בוקר ב-6:30</td><td>✅</td><td>חינם</td></tr>
+                <tr><td>📧 סורק מיילים — דוח מסווג כל בוקר ב-8:00</td><td>✅</td><td>חינם</td></tr>
+                <tr><td>💬 בוט AI — עונה ללקוחות 24/7</td><td>✅</td><td>~$5/חודש</td></tr>
+                <tr><td>🔔 התראות — מזהה תקלות באתרים</td><td>✅</td><td>חינם</td></tr>
+                <tr><td>📱 תוכן חברתי — טיוטות פוסטים כל בוקר</td><td>✅</td><td>~$5/חודש</td></tr>
+            </table>
+
+            <div class="cost-box">
+                <div class="cost-price">~$15/חודש</div>
+                <p style="margin-top:0.5rem;">עלות כוללת | חיסכון: <strong>15-20 שעות בשבוע</strong></p>
+            </div>
+
+            <h3>המסלול שלך</h3>
+            <div class="progress-track">
+                <div class="progress-item done"><span class="status">✅</span><span class="label">מדריך 0 — מילון AI + התקנת Claude Code</span></div>
+                <div class="progress-item done"><span class="status">✅</span><span class="label">מדריך 1 — GitHub, Gmail, Skills, הרשאות</span></div>
+                <div class="progress-item done"><span class="status">✅</span><span class="label">מדריך 2 — בניית AI Agents</span></div>
+                <div class="progress-item done"><span class="status">✅</span><span class="label">מדריך 3 — בנה אפליקציה ראשונה</span></div>
+                <div class="progress-item current"><span class="status">⚡</span><span class="label">מדריך 4 — 5 אוטומציות 24/7 (אתה כאן!)</span></div>
+                <div class="progress-item"><span class="status">🔒</span><span class="label">מדריך 5 — הרוויח כסף עם AI (בקרוב!)</span></div>
+            </div>
+
+            <h3>מה עכשיו?</h3>
+            <p>יש לך מערכת AI שעובדת בשבילך 24/7. בזמן שאחרים עושים הכל ידנית — <strong>הסוכנים שלך עובדים</strong>.</p>
+            <p>זו רק ההתחלה. אפשר:</p>
+            <ul>
+                <li>🔗 לחבר עוד מקורות חדשות (Reddit, RSS, TechCrunch)</li>
+                <li>📊 להוסיף עוד חשבונות Gmail לסורק</li>
+                <li>🧠 לשדרג את הבוט עם זיכרון שיחות</li>
+                <li>📈 להוסיף ניטור APIs (לא רק אתרים)</li>
+                <li>🐦 לפרסם ישירות לטוויטר/לינקדאין</li>
+            </ul>
+
+            <p style="text-align: center; font-size: 1.5rem; margin-top: 2rem; color: var(--accent-cyan); font-weight: 700;">
+                הכוח של AI לא בלדעת הכל — אלא בלתת למכונות לעשות את העבודה. 🚀
+            </p>
+        </div>
+
+        <!-- Footer -->
+        <footer>
+            <p><strong>נבנה על ידי:</strong> Kaniel Tordjman (<a href="https://github.com/kaniel149" target="_blank">@kaniel149</a>)</p>
+            <p><strong>טכנולוגיות:</strong> Python 3.11 • Claude API • Telegram Bot API • Gmail IMAP</p>
+            <p><strong>רישיון:</strong> MIT — חופשי לשימוש, העתקה, ושיפור</p>
+            <p style="margin-top: 2rem;">שאלות? <a href="mailto:k@kanielt.com">k@kanielt.com</a></p>
+            <p style="margin-top: 2rem; font-size: 1.5rem;">בהצלחה! 🚀</p>
+        </footer>
+    </div>
+</body>
+</html>

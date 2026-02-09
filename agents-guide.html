@@ -1,0 +1,743 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🤖 מדריך בניית AI Agents — ממש מהתחלה</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Assistant:wght@300;400;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --bg-dark: #0a0a0f;
+            --bg-card: #16161d;
+            --bg-code: #1a1a24;
+            --accent-cyan: #00ffcc;
+            --accent-purple: #8b5cf6;
+            --accent-orange: #ff6b35;
+            --text-primary: #e8e8ea;
+            --text-secondary: #a8a8b0;
+            --text-muted: #68686f;
+            --border: rgba(255, 255, 255, 0.1);
+            --shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+        }
+
+        body {
+            background: var(--bg-dark);
+            color: var(--text-primary);
+            font-family: 'Assistant', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            line-height: 1.7;
+            overflow-x: hidden;
+        }
+
+        /* Animated gradient background */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background:
+                radial-gradient(ellipse at 20% 30%, rgba(139, 92, 246, 0.15) 0%, transparent 50%),
+                radial-gradient(ellipse at 80% 70%, rgba(0, 255, 204, 0.1) 0%, transparent 50%);
+            z-index: -1;
+            animation: gradientShift 20s ease infinite;
+        }
+
+        @keyframes gradientShift {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.8; transform: scale(1.1); }
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 3rem 2rem;
+        }
+
+        /* Hero Section */
+        .hero {
+            text-align: center;
+            padding: 4rem 0;
+            margin-bottom: 4rem;
+            position: relative;
+        }
+
+        .hero::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 200px;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, var(--accent-cyan), transparent);
+        }
+
+        .hero h1 {
+            font-size: clamp(2rem, 5vw, 3.5rem);
+            font-weight: 800;
+            background: linear-gradient(135deg, var(--accent-cyan), var(--accent-purple));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 1.5rem;
+            letter-spacing: -0.02em;
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            color: var(--text-secondary);
+            max-width: 700px;
+            margin: 0 auto;
+            line-height: 1.6;
+        }
+
+        /* Cards */
+        .card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            padding: 2.5rem;
+            margin-bottom: 2rem;
+            box-shadow: var(--shadow);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background: linear-gradient(90deg, var(--accent-cyan), var(--accent-purple));
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform 0.5s ease;
+        }
+
+        .card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .card:hover {
+            transform: translateY(-4px);
+            border-color: rgba(139, 92, 246, 0.3);
+        }
+
+        h2 {
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+            color: var(--accent-cyan);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        h3 {
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin: 2rem 0 1rem;
+            color: var(--text-primary);
+        }
+
+        h4 {
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin: 1.5rem 0 1rem;
+            color: var(--accent-purple);
+        }
+
+        p {
+            margin-bottom: 1rem;
+            color: var(--text-secondary);
+        }
+
+        /* Code blocks */
+        pre {
+            background: var(--bg-code);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 1.5rem;
+            margin: 1.5rem 0;
+            overflow-x: auto;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.9rem;
+            line-height: 1.6;
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.3);
+        }
+
+        code {
+            font-family: 'JetBrains Mono', monospace;
+            background: rgba(139, 92, 246, 0.15);
+            padding: 0.2rem 0.5rem;
+            border-radius: 4px;
+            font-size: 0.9em;
+            color: var(--accent-cyan);
+        }
+
+        pre code {
+            background: none;
+            padding: 0;
+            color: var(--text-primary);
+        }
+
+        /* Lists */
+        ul, ol {
+            margin: 1rem 0 1rem 2rem;
+            color: var(--text-secondary);
+        }
+
+        li {
+            margin: 0.5rem 0;
+        }
+
+        /* Tables */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 2rem 0;
+            background: var(--bg-code);
+            border-radius: 12px;
+            overflow: hidden;
+        }
+
+        th {
+            background: linear-gradient(135deg, rgba(139, 92, 246, 0.3), rgba(0, 255, 204, 0.2));
+            padding: 1rem;
+            text-align: right;
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+
+        td {
+            padding: 1rem;
+            border-top: 1px solid var(--border);
+            color: var(--text-secondary);
+        }
+
+        tr:hover {
+            background: rgba(139, 92, 246, 0.05);
+        }
+
+        /* Architecture diagram */
+        .diagram {
+            background: var(--bg-code);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 2rem;
+            margin: 2rem 0;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.85rem;
+            line-height: 1.8;
+            color: var(--text-secondary);
+            white-space: pre;
+            overflow-x: auto;
+        }
+
+        /* Badges */
+        .badge {
+            display: inline-block;
+            padding: 0.4rem 1rem;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin: 0.25rem;
+            background: linear-gradient(135deg, rgba(139, 92, 246, 0.2), rgba(0, 255, 204, 0.1));
+            border: 1px solid var(--accent-purple);
+            color: var(--accent-cyan);
+        }
+
+        /* Warning boxes */
+        .warning {
+            background: linear-gradient(135deg, rgba(255, 107, 53, 0.1), rgba(255, 107, 53, 0.05));
+            border-right: 4px solid var(--accent-orange);
+            border-radius: 8px;
+            padding: 1.5rem;
+            margin: 1.5rem 0;
+        }
+
+        .warning::before {
+            content: '⚠️';
+            font-size: 1.5rem;
+            margin-left: 0.5rem;
+        }
+
+        /* Success boxes */
+        .success {
+            background: linear-gradient(135deg, rgba(0, 255, 204, 0.1), rgba(0, 255, 204, 0.05));
+            border-right: 4px solid var(--accent-cyan);
+            border-radius: 8px;
+            padding: 1.5rem;
+            margin: 1.5rem 0;
+        }
+
+        .success::before {
+            content: '✅';
+            font-size: 1.5rem;
+            margin-left: 0.5rem;
+        }
+
+        /* Navigation */
+        .nav {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 1.5rem;
+            margin-bottom: 2rem;
+            box-shadow: var(--shadow);
+        }
+
+        .nav h3 {
+            margin-top: 0;
+            font-size: 1.2rem;
+            color: var(--accent-purple);
+        }
+
+        .nav a {
+            display: block;
+            padding: 0.5rem 0;
+            color: var(--text-secondary);
+            text-decoration: none;
+            transition: color 0.2s;
+        }
+
+        .nav a:hover {
+            color: var(--accent-cyan);
+        }
+
+        /* Animations */
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .card {
+            animation: slideIn 0.6s ease backwards;
+        }
+
+        .card:nth-child(1) { animation-delay: 0.1s; }
+        .card:nth-child(2) { animation-delay: 0.2s; }
+        .card:nth-child(3) { animation-delay: 0.3s; }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 3rem 2rem;
+            margin-top: 4rem;
+            border-top: 1px solid var(--border);
+            color: var(--text-muted);
+        }
+
+        footer a {
+            color: var(--accent-cyan);
+            text-decoration: none;
+        }
+
+        footer a:hover {
+            text-decoration: underline;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .container {
+                padding: 2rem 1rem;
+            }
+
+            .card {
+                padding: 1.5rem;
+            }
+
+            pre {
+                font-size: 0.8rem;
+            }
+
+            table {
+                font-size: 0.85rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Hero -->
+        <div class="hero">
+            <h1>🤖 מדריך בניית AI Agents</h1>
+            <p>למי שרוצה לבנות סוכנים חכמים שעובדים בשבילו — גם ללא ניסיון בתכנות</p>
+        </div>
+
+        <!-- Navigation -->
+        <div class="nav">
+            <h3>📑 תוכן עניינים</h3>
+            <a href="#what">מה זה AI Agent?</a>
+            <a href="#learn">מה תלמד?</a>
+            <a href="#setup">הכנת סביבת עבודה</a>
+            <a href="#morning">Morning Briefing</a>
+            <a href="#email">Email Scanner</a>
+            <a href="#telegram">Telegram Bot</a>
+            <a href="#schedule">תזמון אוטומטי</a>
+            <a href="#bugs">באגים נפוצים</a>
+        </div>
+
+        <!-- What is AI Agent -->
+        <div class="card" id="what">
+            <h2>📖 מה זה בכלל "AI Agent"?</h2>
+            <p>תאר לעצמך עוזר אישי שעובד 24/7:</p>
+            <ul>
+                <li><strong>בוקר טוב?</strong> הוא כבר סרק את החדשות, הקשיב לפודקאסטים, והכין לך סיכום קולי.</li>
+                <li><strong>מיילים?</strong> הוא מסנן, מסווג, ומזהה מה דחוף ומה לא.</li>
+                <li><strong>משימות?</strong> הוא יודע מה צריך להיעשות ושולח לך תזכורות.</li>
+            </ul>
+
+            <h3>🌅 Morning Briefing — פודקאסט בוקר אוטומטי</h3>
+            <p>כל בוקר ב-6:30:</p>
+            <ol>
+                <li>סורק חדשות מ-4 מקורות (HackerNews, Reddit, TechCrunch, The Verge)</li>
+                <li>מסנן רק את הדברים המעניינים (AI, טכנולוגיה, סטארטאפים)</li>
+                <li>יוצר פודקאסט מדובר (כמו NotebookLM של Google)</li>
+                <li>שולח לך לטלגרם — סיכום + קובץ אודיו</li>
+            </ol>
+
+            <h3>📧 Email Scanner — סורק מיילים חכם</h3>
+            <p>כל בוקר ב-8:00:</p>
+            <ol>
+                <li>סורק <strong>4 חשבונות Gmail</strong> שלך (אישי, עבודה, עסקי, משפחה)</li>
+                <li>מסווג עם AI: דחוף / פעולה נדרשת / ניוזלטר / ספאם</li>
+                <li>מדביק תגיות צבעוניות (🔴 דחוף, 🟡 חשוב, 🟢 רגיל)</li>
+                <li>שולח דוח לטלגרם — כמה דחוף, כמה חשוב, מה לעשות</li>
+            </ol>
+        </div>
+
+        <!-- What You'll Learn -->
+        <div class="card" id="learn">
+            <h2>🎯 מה תלמד במדריך?</h2>
+            <table>
+                <tr>
+                    <th>שלב</th>
+                    <th>מה בונים</th>
+                    <th>זמן משוער</th>
+                </tr>
+                <tr>
+                    <td>1</td>
+                    <td>התקנת Python וסביבת עבודה</td>
+                    <td>15 דק'</td>
+                </tr>
+                <tr>
+                    <td>2</td>
+                    <td>Morning Briefing — החדשות שלך</td>
+                    <td>45 דק'</td>
+                </tr>
+                <tr>
+                    <td>3</td>
+                    <td>Email Scanner — ניהול מיילים</td>
+                    <td>30 דק'</td>
+                </tr>
+                <tr>
+                    <td>4</td>
+                    <td>Telegram Bot — קבלת התראות</td>
+                    <td>20 דק'</td>
+                </tr>
+                <tr>
+                    <td>5</td>
+                    <td>תזמון אוטומטי (launchd)</td>
+                    <td>15 דק'</td>
+                </tr>
+                <tr>
+                    <td>6</td>
+                    <td>באגים נפוצים ופתרונות</td>
+                    <td>-</td>
+                </tr>
+            </table>
+            <p><strong>סה"כ:</strong> ~2 שעות מאפס עד סוכן חכם שעובד בשבילך.</p>
+        </div>
+
+        <!-- Setup Environment -->
+        <div class="card" id="setup">
+            <h2>🛠️ חלק 1: הכנת סביבת העבודה</h2>
+
+            <h3>מה זה Python ולמה צריך אותו?</h3>
+            <p><strong>Python</strong> זה שפת תכנות — כמו אנגלית, רק למחשבים. למה בחרנו בו? כי הוא הכי פשוט ללמוד והכי חזק ל-AI.</p>
+
+            <h3>התקנה (Mac)</h3>
+
+            <h4>שלב 1: פתח Terminal</h4>
+            <ol>
+                <li>לחץ <code>⌘ + Space</code></li>
+                <li>כתוב <code>Terminal</code></li>
+                <li>Enter</li>
+            </ol>
+            <p class="warning">אל תפחד — זה רק חלון שבו אתה מדבר עם המחשב.</p>
+
+            <h4>שלב 2: התקן Homebrew</h4>
+            <pre><code>/bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"</code></pre>
+            <p><strong>מה זה עושה?</strong> Homebrew זה כמו App Store, רק לכלי פיתוח.</p>
+
+            <h4>שלב 3: התקן Python</h4>
+            <pre><code>brew install python@3.11</code></pre>
+            <p><strong>בדיקה:</strong></p>
+            <pre><code>python3 --version</code></pre>
+            <p class="success">אם ראית <code>Python 3.11.x</code> — מעולה!</p>
+        </div>
+
+        <!-- Morning Briefing -->
+        <div class="card" id="morning">
+            <h2>🌅 חלק 2: בניית Morning Briefing</h2>
+
+            <h3>ארכיטקטורה (איך זה עובד?)</h3>
+            <div class="diagram">┌─────────────────────────────────────────────────────────┐
+│  1. News Scanner (sources/news_scanner.py)              │
+│     ├─ HackerNews API                                   │
+│     ├─ Reddit API (r/MachineLearning, r/ClaudeAI)      │
+│     ├─ RSS feeds (TechCrunch, The Verge)               │
+│     └─ סינון: רק AI, Claude, Gemini, OpenAI, LLM       │
+└─────────────────────────────────────────────────────────┘
+                          ↓
+┌─────────────────────────────────────────────────────────┐
+│  2. Deduplication (core/dedup_engine.py)                │
+│     └─ מוחק כפילויות (אותו כותרת = פעם אחת)           │
+└─────────────────────────────────────────────────────────┘
+                          ↓
+┌─────────────────────────────────────────────────────────┐
+│  3. NotebookLM (core/notebooklm_client.py)              │
+│     ├─ יוצר פודקאסט מדובר (2 מגישים דנים בחדשות)       │
+│     └─ שומר MP3 ב-output/                              │
+└─────────────────────────────────────────────────────────┘
+                          ↓
+┌─────────────────────────────────────────────────────────┐
+│  4. Telegram Sender (shared/telegram_sender.py)         │
+│     ├─ סיכום טקסט (HTML עם אמוג'י)                     │
+│     └─ קובץ אודיו                                       │
+└─────────────────────────────────────────────────────────┘</div>
+
+            <h3>התקנה צעד-אחר-צעד</h3>
+
+            <h4>שלב 1: הורדת הקוד</h4>
+            <pre><code>cd ~/Desktop/projects
+git clone https://github.com/kaniel149/kaniel-agents-guide.git
+cd kaniel-agents-guide/morning-briefing</code></pre>
+
+            <h4>שלב 2: יצירת סביבה וירטואלית</h4>
+            <pre><code>python3 -m venv venv
+source venv/bin/activate</code></pre>
+            <p class="success">התראה שזה עובד: תראה <code>(venv)</code> בצד שמאל</p>
+
+            <h4>שלב 3: התקנת חבילות</h4>
+            <pre><code>pip install -r requirements.txt</code></pre>
+            <p><span class="badge">requests</span> <span class="badge">beautifulsoup4</span> <span class="badge">python-dotenv</span> <span class="badge">praw</span> <span class="badge">feedparser</span></p>
+
+            <h4>שלב 4: הרצה ראשונה</h4>
+            <pre><code>./venv/bin/python run_briefing.py</code></pre>
+            <p class="success">אם הכל עבד — תקבל סיכום + אודיו בטלגרם!</p>
+        </div>
+
+        <!-- Email Scanner -->
+        <div class="card" id="email">
+            <h2>📧 חלק 3: בניית Email Scanner</h2>
+
+            <h3>מה זה עושה?</h3>
+            <p>סורק 4 חשבונות Gmail, מסווג עם AI, ומדביק תגיות:</p>
+            <ul>
+                <li>🔴 <strong>דחוף</strong> (לקוח כועס, תשלום חסר)</li>
+                <li>🟡 <strong>פעולה נדרשת</strong> (אישור, חתימה, תשובה)</li>
+                <li>🟢 <strong>רגיל</strong> (ניוזלטרים, עדכונים)</li>
+                <li>⚪ <strong>ספאם / קידום</strong></li>
+            </ul>
+
+            <h3>ארכיטקטורה</h3>
+            <div class="diagram">┌─────────────────────────────────────────────────────────┐
+│  1. Gmail Clients (core/gmail_client.py)                │
+│     ├─ אישי (token_personal.json)                       │
+│     ├─ עבודה (token_work.json)                          │
+│     ├─ עסקי (token_business.json)                       │
+│     └─ משפחה (token_family.json)                        │
+└─────────────────────────────────────────────────────────┘
+                          ↓
+┌─────────────────────────────────────────────────────────┐
+│  2. Classifier (modules/classifier/classifier.py)       │
+│     ├─ Claude AI analysis (Anthropic API)               │
+│     ├─ Priority: urgent / action / normal / spam        │
+│     └─ Apply Gmail labels (colors)                      │
+└─────────────────────────────────────────────────────────┘
+                          ↓
+┌─────────────────────────────────────────────────────────┐
+│  3. Telegram Report (main.py)                           │
+│     └─ Summary: 🔴 3 urgent, 🟡 7 action, 🟢 15 normal │
+└─────────────────────────────────────────────────────────┘</div>
+
+            <h3>התקנה</h3>
+            <pre><code>cd ~/Desktop/projects/kaniel-agents-guide/email-scanner
+python3 -m venv venv
+source venv/bin/activate
+pip install -r requirements.txt</code></pre>
+
+            <h4>OAuth Setup (Google Cloud Console)</h4>
+            <ol>
+                <li>לך ל-<a href="https://console.cloud.google.com" target="_blank">Google Cloud Console</a></li>
+                <li>צור פרויקט חדש: <code>Email Scanner</code></li>
+                <li>הפעל Gmail API</li>
+                <li>צור OAuth Credentials (Desktop app)</li>
+                <li>הורד <code>credentials.json</code></li>
+                <li>הוסף את עצמך ל-Test Users</li>
+            </ol>
+
+            <h4>אימות חשבונות</h4>
+            <pre><code>python auth_personal.py
+python auth_work.py
+python auth_business.py
+python auth_family.py</code></pre>
+
+            <h4>בדיקה</h4>
+            <pre><code>./venv/bin/python main.py scan</code></pre>
+        </div>
+
+        <!-- Telegram Bot -->
+        <div class="card" id="telegram">
+            <h2>🤖 חלק 4: Telegram Bot</h2>
+
+            <h3>למה Telegram?</h3>
+            <p>WhatsApp לא נותן API חינמי. SMS עולה כסף. Telegram? <strong>חינמי, מהיר, ועם API מעולה.</strong></p>
+
+            <h3>מה אתה מקבל?</h3>
+
+            <h4>Morning Briefing (06:30)</h4>
+            <pre>🌅 דוח בוקר — 9 פברואר 2026
+
+📰 5 חדשות חמות:
+  🔥 Claude Opus 4.6 — Released! (HackerNews)
+  🤖 Gemini vs OpenAI: Speed Test (Reddit)
+  💰 Anthropic raises $500M Series D (TechCrunch)
+  🧠 New LLM reasoning benchmark (The Verge)
+  ⚡ GPT-5 rumors intensify (HackerNews)
+
+🎧 פודקאסט: 4:23 דק'
+  [קובץ אודיו מצורף]
+
+Powered by Morning Briefing Agent</pre>
+
+            <h4>Email Scanner (08:00)</h4>
+            <pre>📧 דוח מיילים — 9 פברואר 08:00
+
+🔴 דחוף (3):
+  • לקוח — "חוזה לא הגיע" (עבודה)
+  • בנק — "תשלום נדחה" (עסקי)
+  • בית ספר — "אישור נדרש היום" (משפחה)
+
+🟡 פעולה נדרשת (12):
+  • הצעת מחיר לאישור (עבודה)
+  • חתימה על הסכם (עסקי)
+  ...
+
+🟢 רגיל (45):
+  • ניוזלטרים, עדכונים
+
+סה"כ: 60 מיילים / 4 חשבונות</pre>
+        </div>
+
+        <!-- Scheduling -->
+        <div class="card" id="schedule">
+            <h2>⏰ חלק 5: תזמון אוטומטי (launchd)</h2>
+
+            <h3>מה זה launchd?</h3>
+            <p><strong>Mac לא משתמש ב-cron</strong> (כמו Linux). במקום זה יש <strong>launchd</strong> — תזמון משימות של macOS.</p>
+
+            <h3>Morning Briefing — כל יום ב-6:30</h3>
+            <pre><code>&lt;?xml version="1.0" encoding="UTF-8"?&gt;
+&lt;!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN"&gt;
+&lt;plist version="1.0"&gt;
+&lt;dict&gt;
+    &lt;key&gt;Label&lt;/key&gt;
+    &lt;string&gt;com.kaniel.morning-briefing&lt;/string&gt;
+
+    &lt;key&gt;StartCalendarInterval&lt;/key&gt;
+    &lt;dict&gt;
+        &lt;key&gt;Hour&lt;/key&gt;
+        &lt;integer&gt;6&lt;/integer&gt;
+        &lt;key&gt;Minute&lt;/key&gt;
+        &lt;integer&gt;30&lt;/integer&gt;
+    &lt;/dict&gt;
+&lt;/dict&gt;
+&lt;/plist&gt;</code></pre>
+
+            <p><strong>טעינה:</strong></p>
+            <pre><code>cp com.kaniel.morning-briefing.plist ~/Library/LaunchAgents/
+launchctl load ~/Library/LaunchAgents/com.kaniel.morning-briefing.plist
+launchctl list | grep morning-briefing</code></pre>
+            <p class="success">אם רואה את השורה — עובד!</p>
+        </div>
+
+        <!-- Bugs -->
+        <div class="card" id="bugs">
+            <h2>🐛 חלק 6: באגים נפוצים ופתרונות</h2>
+
+            <h3>1. "ModuleNotFoundError"</h3>
+            <p class="warning"><strong>בעיה:</strong> Python לא מוצא חבילה.</p>
+            <p><strong>פתרון:</strong></p>
+            <pre><code>source venv/bin/activate  # ודא שאתה ב-venv!
+pip install -r requirements.txt</code></pre>
+
+            <h3>2. "401 Unauthorized" (Telegram)</h3>
+            <p class="warning"><strong>בעיה:</strong> Bot token לא נכון.</p>
+            <p><strong>בדיקה:</strong></p>
+            <pre><code>curl "https://api.telegram.org/bot&lt;TOKEN&gt;/getMe"</code></pre>
+
+            <h3>3. "Gmail API error: invalid_grant"</h3>
+            <p class="warning"><strong>בעיה:</strong> Token פג תוקף.</p>
+            <p><strong>פתרון:</strong></p>
+            <ol>
+                <li>מחק <code>token_*.json</code></li>
+                <li>Google Cloud Console → הוסף משתמש ל-Test Users</li>
+                <li>רוץ <code>python auth_personal.py</code> שוב</li>
+            </ol>
+
+            <h3>API Limits</h3>
+            <table>
+                <tr>
+                    <th>שירות</th>
+                    <th>חינמי</th>
+                    <th>Pro</th>
+                </tr>
+                <tr>
+                    <td>Claude API</td>
+                    <td>50 requests/day</td>
+                    <td>Unlimited</td>
+                </tr>
+                <tr>
+                    <td>NotebookLM</td>
+                    <td>3 podcasts/day</td>
+                    <td>50/day</td>
+                </tr>
+                <tr>
+                    <td>Telegram</td>
+                    <td>Unlimited</td>
+                    <td>Unlimited</td>
+                </tr>
+            </table>
+        </div>
+
+        <!-- Footer -->
+        <footer>
+            <p><strong>נבנה על ידי:</strong> Kaniel Tordjman (<a href="https://github.com/kaniel149" target="_blank">@kaniel149</a>)</p>
+            <p><strong>טכנולוגיות:</strong> Python 3.11 • Claude API • NotebookLM • Telegram Bot API • Gmail API</p>
+            <p><strong>רישיון:</strong> MIT — חופשי לשימוש, העתקה, ושיפור</p>
+            <p style="margin-top: 2rem;">שאלות? <a href="https://github.com/kaniel149/kaniel-agents-guide/issues" target="_blank">פתח issue ב-GitHub</a> או שלח מייל ל-<a href="mailto:k@kanielt.com">k@kanielt.com</a></p>
+            <p style="margin-top: 2rem; font-size: 1.5rem;">בהצלחה! 🚀</p>
+        </footer>
+    </div>
+</body>
+</html>

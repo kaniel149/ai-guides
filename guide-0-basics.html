@@ -1,0 +1,1439 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🧠 מדריך אפס — הכניסה לעולם ה-AI</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Assistant:wght@300;400;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --bg-dark: #0a0a0f;
+            --bg-card: #16161d;
+            --bg-code: #1a1a24;
+            --accent-cyan: #00ffcc;
+            --accent-purple: #8b5cf6;
+            --accent-orange: #ff6b35;
+            --text-primary: #e8e8ea;
+            --text-secondary: #a8a8b0;
+            --text-muted: #68686f;
+            --border: rgba(255, 255, 255, 0.1);
+            --shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+        }
+
+        body {
+            background: var(--bg-dark);
+            color: var(--text-primary);
+            font-family: 'Assistant', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            line-height: 1.7;
+            overflow-x: hidden;
+        }
+
+        /* Animated gradient background */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background:
+                radial-gradient(ellipse at 20% 30%, rgba(139, 92, 246, 0.15) 0%, transparent 50%),
+                radial-gradient(ellipse at 80% 70%, rgba(0, 255, 204, 0.1) 0%, transparent 50%);
+            z-index: -1;
+            animation: gradientShift 20s ease infinite;
+        }
+
+        @keyframes gradientShift {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.8; transform: scale(1.1); }
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 3rem 2rem;
+        }
+
+        /* Hero Section */
+        .hero {
+            text-align: center;
+            padding: 4rem 0;
+            margin-bottom: 4rem;
+            position: relative;
+        }
+
+        .hero::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 200px;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, var(--accent-cyan), transparent);
+        }
+
+        .hero h1 {
+            font-size: clamp(2rem, 5vw, 3.5rem);
+            font-weight: 800;
+            background: linear-gradient(135deg, var(--accent-cyan), var(--accent-purple));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 1.5rem;
+            letter-spacing: -0.02em;
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            color: var(--text-secondary);
+            max-width: 700px;
+            margin: 0 auto;
+            line-height: 1.6;
+        }
+
+        .hero .hero-badge {
+            display: inline-block;
+            padding: 0.5rem 1.2rem;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+            background: linear-gradient(135deg, rgba(139, 92, 246, 0.2), rgba(0, 255, 204, 0.1));
+            border: 1px solid var(--accent-purple);
+            color: var(--accent-cyan);
+        }
+
+        /* Cards */
+        .card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            padding: 2.5rem;
+            margin-bottom: 2rem;
+            box-shadow: var(--shadow);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background: linear-gradient(90deg, var(--accent-cyan), var(--accent-purple));
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform 0.5s ease;
+        }
+
+        .card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .card:hover {
+            transform: translateY(-4px);
+            border-color: rgba(139, 92, 246, 0.3);
+        }
+
+        h2 {
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+            color: var(--accent-cyan);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        h3 {
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin: 2rem 0 1rem;
+            color: var(--text-primary);
+        }
+
+        h4 {
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin: 1.5rem 0 1rem;
+            color: var(--accent-purple);
+        }
+
+        p {
+            margin-bottom: 1rem;
+            color: var(--text-secondary);
+        }
+
+        /* Code blocks */
+        pre {
+            background: var(--bg-code);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 1.5rem;
+            margin: 1.5rem 0;
+            overflow-x: auto;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.9rem;
+            line-height: 1.6;
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.3);
+        }
+
+        code {
+            font-family: 'JetBrains Mono', monospace;
+            background: rgba(139, 92, 246, 0.15);
+            padding: 0.2rem 0.5rem;
+            border-radius: 4px;
+            font-size: 0.9em;
+            color: var(--accent-cyan);
+        }
+
+        pre code {
+            background: none;
+            padding: 0;
+            color: var(--text-primary);
+        }
+
+        /* Lists */
+        ul, ol {
+            margin: 1rem 0 1rem 2rem;
+            color: var(--text-secondary);
+        }
+
+        li {
+            margin: 0.5rem 0;
+        }
+
+        /* Tables */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 2rem 0;
+            background: var(--bg-code);
+            border-radius: 12px;
+            overflow: hidden;
+        }
+
+        th {
+            background: linear-gradient(135deg, rgba(139, 92, 246, 0.3), rgba(0, 255, 204, 0.2));
+            padding: 1rem;
+            text-align: right;
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+
+        td {
+            padding: 1rem;
+            border-top: 1px solid var(--border);
+            color: var(--text-secondary);
+        }
+
+        tr:hover {
+            background: rgba(139, 92, 246, 0.05);
+        }
+
+        /* Architecture diagram */
+        .diagram {
+            background: var(--bg-code);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 2rem;
+            margin: 2rem 0;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.85rem;
+            line-height: 1.8;
+            color: var(--text-secondary);
+            white-space: pre;
+            overflow-x: auto;
+        }
+
+        /* Badges */
+        .badge {
+            display: inline-block;
+            padding: 0.4rem 1rem;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin: 0.25rem;
+            background: linear-gradient(135deg, rgba(139, 92, 246, 0.2), rgba(0, 255, 204, 0.1));
+            border: 1px solid var(--accent-purple);
+            color: var(--accent-cyan);
+        }
+
+        /* Warning boxes */
+        .warning {
+            background: linear-gradient(135deg, rgba(255, 107, 53, 0.1), rgba(255, 107, 53, 0.05));
+            border-right: 4px solid var(--accent-orange);
+            border-radius: 8px;
+            padding: 1.5rem;
+            margin: 1.5rem 0;
+        }
+
+        .warning::before {
+            content: '\26A0\FE0F';
+            font-size: 1.5rem;
+            margin-left: 0.5rem;
+        }
+
+        /* Success boxes */
+        .success {
+            background: linear-gradient(135deg, rgba(0, 255, 204, 0.1), rgba(0, 255, 204, 0.05));
+            border-right: 4px solid var(--accent-cyan);
+            border-radius: 8px;
+            padding: 1.5rem;
+            margin: 1.5rem 0;
+        }
+
+        .success::before {
+            content: '\2705';
+            font-size: 1.5rem;
+            margin-left: 0.5rem;
+        }
+
+        /* Info boxes */
+        .info {
+            background: linear-gradient(135deg, rgba(139, 92, 246, 0.1), rgba(139, 92, 246, 0.05));
+            border-right: 4px solid var(--accent-purple);
+            border-radius: 8px;
+            padding: 1.5rem;
+            margin: 1.5rem 0;
+        }
+
+        .info::before {
+            content: '\1F4A1';
+            font-size: 1.5rem;
+            margin-left: 0.5rem;
+        }
+
+        /* Navigation */
+        .nav {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 1.5rem;
+            margin-bottom: 2rem;
+            box-shadow: var(--shadow);
+        }
+
+        .nav h3 {
+            margin-top: 0;
+            font-size: 1.2rem;
+            color: var(--accent-purple);
+        }
+
+        .nav a {
+            display: block;
+            padding: 0.5rem 0;
+            color: var(--text-secondary);
+            text-decoration: none;
+            transition: color 0.2s;
+        }
+
+        .nav a:hover {
+            color: var(--accent-cyan);
+        }
+
+        /* Comparison cards */
+        .compare-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+
+        .compare-card {
+            background: var(--bg-code);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 1.5rem;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+
+        .compare-card:hover {
+            border-color: var(--accent-purple);
+            transform: translateY(-2px);
+        }
+
+        .compare-card h4 {
+            color: var(--accent-cyan);
+            margin-bottom: 0.5rem;
+        }
+
+        .compare-card .compare-type {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            margin-bottom: 1rem;
+        }
+
+        .compare-card ul {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+            text-align: right;
+        }
+
+        .compare-card ul li {
+            padding: 0.4rem 0;
+            border-bottom: 1px solid var(--border);
+            font-size: 0.9rem;
+        }
+
+        .compare-card ul li:last-child {
+            border-bottom: none;
+        }
+
+        /* Numbered items */
+        .numbered-item {
+            display: flex;
+            gap: 1.2rem;
+            margin: 1.5rem 0;
+            align-items: flex-start;
+        }
+
+        .numbered-item .num {
+            min-width: 44px;
+            height: 44px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, var(--accent-purple), var(--accent-cyan));
+            border-radius: 12px;
+            font-weight: 800;
+            font-size: 1.1rem;
+            color: var(--bg-dark);
+        }
+
+        .numbered-item .content {
+            flex: 1;
+        }
+
+        .numbered-item .content strong {
+            color: var(--text-primary);
+        }
+
+        .numbered-item .content p {
+            margin: 0.25rem 0 0 0;
+            font-size: 0.95rem;
+        }
+
+        /* Next cards */
+        .next-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+
+        .next-card {
+            background: var(--bg-code);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 2rem;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: block;
+        }
+
+        .next-card:hover {
+            border-color: var(--accent-cyan);
+            transform: translateY(-4px);
+            box-shadow: 0 12px 40px rgba(0, 255, 204, 0.1);
+        }
+
+        .next-card .next-icon {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .next-card h4 {
+            color: var(--accent-cyan);
+            font-size: 1.2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .next-card p {
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+            margin: 0;
+        }
+
+        .next-card .next-badge {
+            display: inline-block;
+            margin-top: 1rem;
+            padding: 0.3rem 0.8rem;
+            border-radius: 12px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        .next-badge.ready {
+            background: rgba(0, 255, 204, 0.15);
+            color: var(--accent-cyan);
+            border: 1px solid rgba(0, 255, 204, 0.3);
+        }
+
+        .next-badge.soon {
+            background: rgba(255, 107, 53, 0.15);
+            color: var(--accent-orange);
+            border: 1px solid rgba(255, 107, 53, 0.3);
+        }
+
+        /* CLAUDE.md example */
+        .claudemd-example {
+            background: var(--bg-code);
+            border: 1px solid rgba(0, 255, 204, 0.2);
+            border-radius: 12px;
+            padding: 1.5rem;
+            margin: 1.5rem 0;
+            position: relative;
+        }
+
+        .claudemd-example::before {
+            content: 'CLAUDE.md';
+            position: absolute;
+            top: -10px;
+            right: 16px;
+            background: var(--accent-purple);
+            color: white;
+            padding: 0.2rem 0.8rem;
+            border-radius: 8px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            font-family: 'JetBrains Mono', monospace;
+        }
+
+        /* Flow arrow */
+        .flow-arrow {
+            text-align: center;
+            font-size: 1.5rem;
+            color: var(--accent-cyan);
+            margin: 0.5rem 0;
+        }
+
+        /* Good/bad comparison */
+        .good-bad {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+            margin: 1.5rem 0;
+        }
+
+        .good-bad .bad {
+            background: rgba(255, 107, 53, 0.08);
+            border: 1px solid rgba(255, 107, 53, 0.2);
+            border-radius: 12px;
+            padding: 1.2rem;
+        }
+
+        .good-bad .bad::before {
+            content: '\274C \0020 ככה לא';
+            display: block;
+            font-weight: 700;
+            color: var(--accent-orange);
+            margin-bottom: 0.5rem;
+        }
+
+        .good-bad .good {
+            background: rgba(0, 255, 204, 0.08);
+            border: 1px solid rgba(0, 255, 204, 0.2);
+            border-radius: 12px;
+            padding: 1.2rem;
+        }
+
+        .good-bad .good::before {
+            content: '\2705 \0020 ככה כן!';
+            display: block;
+            font-weight: 700;
+            color: var(--accent-cyan);
+            margin-bottom: 0.5rem;
+        }
+
+        /* Animations */
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .card {
+            animation: slideIn 0.6s ease backwards;
+        }
+
+        .card:nth-child(1) { animation-delay: 0.1s; }
+        .card:nth-child(2) { animation-delay: 0.2s; }
+        .card:nth-child(3) { animation-delay: 0.3s; }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 3rem 2rem;
+            margin-top: 4rem;
+            border-top: 1px solid var(--border);
+            color: var(--text-muted);
+        }
+
+        footer a {
+            color: var(--accent-cyan);
+            text-decoration: none;
+        }
+
+        footer a:hover {
+            text-decoration: underline;
+        }
+
+        /* Links */
+        a {
+            color: var(--accent-cyan);
+            text-decoration: none;
+        }
+
+        a:hover {
+            text-decoration: underline;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .container {
+                padding: 2rem 1rem;
+            }
+
+            .card {
+                padding: 1.5rem;
+            }
+
+            pre {
+                font-size: 0.8rem;
+                padding: 1rem;
+            }
+
+            table {
+                font-size: 0.85rem;
+            }
+
+            td, th {
+                padding: 0.7rem 0.5rem;
+            }
+
+            .compare-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .good-bad {
+                grid-template-columns: 1fr;
+            }
+
+            .next-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .diagram {
+                font-size: 0.7rem;
+                padding: 1rem;
+            }
+
+            h2 {
+                font-size: 1.5rem;
+            }
+
+            .numbered-item {
+                gap: 0.8rem;
+            }
+
+            .numbered-item .num {
+                min-width: 36px;
+                height: 36px;
+                font-size: 0.95rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Hero -->
+        <div class="hero">
+            <div class="hero-badge">מדריך #0 — נקודת ההתחלה</div>
+            <h1>מדריך אפס — הכניסה לעולם ה-AI</h1>
+            <p>כל מה שצריך לדעת לפני שמתחילים — במילים פשוטות, בלי ג'רגון. כמו שיחה עם חבר שמסביר לך על קפה.</p>
+        </div>
+
+        <!-- Navigation -->
+        <div class="nav">
+            <h3>📑 תוכן עניינים</h3>
+            <a href="#what-is-ai">🌍 מה זה בכלל AI?</a>
+            <a href="#dictionary">📖 מילון מונחים — 25 מילים שחייבים לדעת</a>
+            <a href="#claude-code">🤖 מה זה Claude Code ולמה הוא שונה?</a>
+            <a href="#how-it-works">⚙️ איך זה עובד מאחורי הקלעים</a>
+            <a href="#install">📥 התקנת Claude Code — צעד אחר צעד</a>
+            <a href="#what-can-do">🎮 10 דברים שאפשר לעשות עכשיו</a>
+            <a href="#tips">💡 טיפים לשיחה טובה עם Claude</a>
+            <a href="#next">🗺️ לאן ממשיכים?</a>
+        </div>
+
+        <!-- ============================================ -->
+        <!-- Section 1: What is AI -->
+        <!-- ============================================ -->
+        <div class="card" id="what-is-ai">
+            <h2>🌍 מה זה בכלל AI?</h2>
+
+            <p><strong>AI (Artificial Intelligence — בינה מלאכותית)</strong> זה בעצם תוכנה שלמדה מטריליוני מילים, תמונות, ושיחות — ועכשיו היא יודעת "לחשוב". לא חשיבה כמו בן אדם, אלא יכולת לקרוא את מה שאתה כותב, להבין מה אתה רוצה, ולתת תשובה חכמה.</p>
+
+            <h3>האנלוגיה הכי פשוטה</h3>
+            <p>דמיינו ילד שקרא את <strong>כל הספרים בעולם</strong>. כל ספר, כל מאמר, כל שיחה שאי פעם נכתבה. עכשיו אתם יכולים לשאול אותו כל שאלה — והוא עונה על בסיס כל מה שקרא. זה בערך מה ש-AI עושה, רק שהוא קרא הרבה יותר מכל בן אדם אי פעם.</p>
+
+            <h3>3 סוגי AI שתפגשו ביום-יום</h3>
+            <table>
+                <tr>
+                    <th>סוג</th>
+                    <th>מה עושה</th>
+                    <th>דוגמאות</th>
+                </tr>
+                <tr>
+                    <td><strong>צ'אט (Chat AI)</strong></td>
+                    <td>משוחח, כותב, מסביר, מסכם</td>
+                    <td>ChatGPT, Claude, Gemini</td>
+                </tr>
+                <tr>
+                    <td><strong>תמונות (Image AI)</strong></td>
+                    <td>יוצר תמונות מטקסט</td>
+                    <td>Midjourney, DALL-E, Stable Diffusion</td>
+                </tr>
+                <tr>
+                    <td><strong>קוד (Code AI)</strong></td>
+                    <td>כותב קוד, בונה אתרים, מתקן באגים</td>
+                    <td>Claude Code, GitHub Copilot, Cursor</td>
+                </tr>
+            </table>
+
+            <h3>למה 2025-2026 זו נקודת המפנה?</h3>
+            <p>עד 2024, AI היה בעיקר "צעצוע מגניב" — אנשים שיחקו איתו, יצרו מימים, כתבו בדיחות. אבל בין 2025 ל-2026 קרה משהו:</p>
+            <ul>
+                <li><strong>AI הפך לכלי עבודה יומי.</strong> אנשים כותבים מיילים, מסכמים פגישות, ובונים אתרים שלמים עם AI.</li>
+                <li><strong>AI Agents הגיעו.</strong> לא רק צ'אט — תוכנות AI שיודעות <em>לפעול</em>: לערוך קבצים, להריץ פקודות, להתחבר לשירותים.</li>
+                <li><strong>המחיר ירד דרמטית.</strong> מה שעלה מאות דולרים לפני שנתיים, עכשיו עולה שקלים בודדים.</li>
+            </ul>
+
+            <h3>דוגמאות מהחיים</h3>
+            <p>הנה דברים שאנשים <em>באמת</em> עושים עם AI היום:</p>
+            <ul>
+                <li>"תכתוב לי מייל ללקוח שמתלונן — בטון מקצועי ואמפתי"</li>
+                <li>"תבדוק את הקוד שלי ותגיד לי אם יש בעיות אבטחה"</li>
+                <li>"תסכם לי את הפגישה של שעתיים ב-5 נקודות"</li>
+                <li>"תבנה לי דף נחיתה יפה לעסק שלי"</li>
+                <li>"תנתח את נתוני המכירות ותגיד לי מה המגמה"</li>
+            </ul>
+
+            <p class="info"><strong>שורה תחתונה:</strong> AI בשנת 2026 הוא לא עתיד — הוא הווה. מי שלומד להשתמש בו היום, נמצא צעד אחד לפני כולם.</p>
+        </div>
+
+        <!-- ============================================ -->
+        <!-- Section 2: Dictionary -->
+        <!-- ============================================ -->
+        <div class="card" id="dictionary">
+            <h2>📖 מילון מונחים — 25 מילים שחייבים לדעת</h2>
+            <p>לפני שמתחילים, הנה רשימת המילים שיצוצו שוב ושוב. אל תנסו לשנן — פשוט תחזרו לכאן כשצריך. זה ה-"מילון כיס" שלכם.</p>
+
+            <table>
+                <tr>
+                    <th style="width: 15%;">#</th>
+                    <th style="width: 20%;">מונח</th>
+                    <th style="width: 40%;">מה זה?</th>
+                    <th style="width: 25%;">דוגמה</th>
+                </tr>
+                <tr>
+                    <td>1</td>
+                    <td><strong>AI</strong></td>
+                    <td>בינה מלאכותית — תוכנה שיודעת "לחשוב" ולהבין שפה אנושית</td>
+                    <td>"תכתוב לי מייל ללקוח"</td>
+                </tr>
+                <tr>
+                    <td>2</td>
+                    <td><strong>LLM</strong></td>
+                    <td>Large Language Model — מודל שפה גדול, ה"מוח" שמאחורי ה-AI</td>
+                    <td>Claude, GPT-4, Gemini</td>
+                </tr>
+                <tr>
+                    <td>3</td>
+                    <td><strong>Prompt</strong></td>
+                    <td>ההוראה/בקשה שאתה נותן ל-AI — מה שכותבים לו</td>
+                    <td>"תסכם את המאמר ב-3 נקודות"</td>
+                </tr>
+                <tr>
+                    <td>4</td>
+                    <td><strong>Model</strong></td>
+                    <td>גרסה ספציפית של AI — כל גרסה עם יכולות שונות</td>
+                    <td>Claude Sonnet (מהיר), Opus (חכם)</td>
+                </tr>
+                <tr>
+                    <td>5</td>
+                    <td><strong>Token</strong></td>
+                    <td>יחידת מידע — ככה AI "סופר" טקסט (בערך מילה אחת)</td>
+                    <td>"שלום" = 1 טוקן, משפט = ~20 טוקנים</td>
+                </tr>
+                <tr>
+                    <td>6</td>
+                    <td><strong>Context Window</strong></td>
+                    <td>"הזיכרון" של AI — כמה טקסט הוא מצליח "לזכור" בשיחה</td>
+                    <td>Claude = 200K tokens (כמו ספר שלם!)</td>
+                </tr>
+                <tr>
+                    <td>7</td>
+                    <td><strong>API</strong></td>
+                    <td>ממשק שמאפשר לתוכנות "לדבר" אחת עם השנייה — כמו מתורגמן</td>
+                    <td>Gmail API = גישה למיילים מתוך קוד</td>
+                </tr>
+                <tr>
+                    <td>8</td>
+                    <td><strong>API Key</strong></td>
+                    <td>"סיסמה" שנותנת גישה ל-API — חייבים לשמור בסוד!</td>
+                    <td><code>sk-abc123...</code></td>
+                </tr>
+                <tr>
+                    <td>9</td>
+                    <td><strong>Terminal</strong></td>
+                    <td>חלון שחור שמדברים דרכו עם המחשב בטקסט — כמו WhatsApp למחשב</td>
+                    <td>הקלד פקודה, קיבלת תשובה</td>
+                </tr>
+                <tr>
+                    <td>10</td>
+                    <td><strong>CLI</strong></td>
+                    <td>Command Line Interface — תוכנה שרצה בתוך הטרמינל</td>
+                    <td>Claude Code = ה-CLI של Claude</td>
+                </tr>
+                <tr>
+                    <td>11</td>
+                    <td><strong>npm</strong></td>
+                    <td>"חנות אפליקציות" לתוכנות JavaScript — מתקינים חבילות משם</td>
+                    <td><code>npm install</code> = להתקין תוכנה</td>
+                </tr>
+                <tr>
+                    <td>12</td>
+                    <td><strong>Node.js</strong></td>
+                    <td>סביבה שמאפשרת להריץ JavaScript מחוץ לדפדפן — כמו "מנוע"</td>
+                    <td>דרוש כדי ש-Claude Code יעבוד</td>
+                </tr>
+                <tr>
+                    <td>13</td>
+                    <td><strong>Git</strong></td>
+                    <td>מערכת לשמירת גרסאות של קוד — כמו "Ctrl+Z" אבל לפרויקט שלם</td>
+                    <td>חזרה לגרסה מלפני שבוע</td>
+                </tr>
+                <tr>
+                    <td>14</td>
+                    <td><strong>GitHub</strong></td>
+                    <td>אתר שמאחסן קוד באינטרנט — כמו Google Drive, אבל לקוד</td>
+                    <td>github.com/kaniel149</td>
+                </tr>
+                <tr>
+                    <td>15</td>
+                    <td><strong>Repository (Repo)</strong></td>
+                    <td>תיקיית פרויקט ב-GitHub — כל הקוד של פרויקט אחד</td>
+                    <td><code>kaniel149/morning-briefing</code></td>
+                </tr>
+                <tr>
+                    <td>16</td>
+                    <td><strong>Commit</strong></td>
+                    <td>"נקודת שמירה" ב-Git — כמו Save Game במשחק מחשב</td>
+                    <td>"הוספתי כפתור התחברות"</td>
+                </tr>
+                <tr>
+                    <td>17</td>
+                    <td><strong>Clone</strong></td>
+                    <td>להוריד פרויקט מ-GitHub למחשב שלך — להעתיק הכל</td>
+                    <td><code>git clone</code> = להעתיק ריפו</td>
+                </tr>
+                <tr>
+                    <td>18</td>
+                    <td><strong>Push</strong></td>
+                    <td>להעלות שינויים מהמחשב שלך ל-GitHub — "לשמור בענן"</td>
+                    <td><code>git push</code> = העלאה</td>
+                </tr>
+                <tr>
+                    <td>19</td>
+                    <td><strong>Environment Variable</strong></td>
+                    <td>משתנה סודי שהקוד משתמש בו — כמו כספת עם סיסמאות</td>
+                    <td><code>ANTHROPIC_API_KEY=sk-...</code></td>
+                </tr>
+                <tr>
+                    <td>20</td>
+                    <td><strong>Markdown</strong></td>
+                    <td>שפת עיצוב טקסט פשוטה — כמה סימנים שהופכים טקסט ליפה</td>
+                    <td><code>**bold**</code>, <code>*italic*</code>, <code># כותרת</code></td>
+                </tr>
+                <tr>
+                    <td>21</td>
+                    <td><strong>JSON</strong></td>
+                    <td>פורמט נתונים שמחשבים אוהבים — מבנה מסודר של מידע</td>
+                    <td><code>{"name": "Kaniel", "age": 30}</code></td>
+                </tr>
+                <tr>
+                    <td>22</td>
+                    <td><strong>Agent</strong></td>
+                    <td>AI שיודע להשתמש בכלים ולפעול באופן עצמאי — לא רק לדבר</td>
+                    <td>Claude Code = agent מלא</td>
+                </tr>
+                <tr>
+                    <td>23</td>
+                    <td><strong>Skill</strong></td>
+                    <td>יכולת ספציפית שמוסיפים ל-Claude Code — כמו plugin</td>
+                    <td><code>/pdf</code>, <code>/calendar</code>, <code>/whatsapp</code></td>
+                </tr>
+                <tr>
+                    <td>24</td>
+                    <td><strong>MCP</strong></td>
+                    <td>Model Context Protocol — פרוטוקול שמחבר AI לכלים חיצוניים</td>
+                    <td>חיבור ל-Gmail, Google Drive, WhatsApp</td>
+                </tr>
+                <tr>
+                    <td>25</td>
+                    <td><strong>CLAUDE.md</strong></td>
+                    <td>קובץ הוראות אישי ש-Claude Code קורא בכל שיחה — ה"תדריך" שלך</td>
+                    <td>"אני אוהב Dark Mode, עברית ראשית"</td>
+                </tr>
+            </table>
+
+            <p class="info"><strong>טיפ:</strong> אל תנסו לזכור את הכל עכשיו. השאירו את הדף הזה פתוח בטאב ותחזרו אליו כל פעם שנתקלתם במילה חדשה. עם הזמן זה ייכנס לבד.</p>
+        </div>
+
+        <!-- ============================================ -->
+        <!-- Section 3: Claude Code -->
+        <!-- ============================================ -->
+        <div class="card" id="claude-code">
+            <h2>🤖 מה זה Claude Code ולמה הוא שונה?</h2>
+
+            <p>אם ChatGPT הוא כמו <strong>חבר חכם שמשוחח איתך</strong>, אז Claude Code הוא כמו <strong>מפתח בכיר שיושב לידך ועובד על הפרויקט שלך</strong>.</p>
+
+            <h3>ההבדל העיקרי</h3>
+            <p>ChatGPT ו-Claude.ai הם <strong>צ'אט בדפדפן</strong> — אתה שואל שאלה, מקבל תשובה, מעתיק ומדביק. Claude Code הוא משהו אחר לגמרי:</p>
+
+            <ul>
+                <li><strong>הוא רואה את כל הקבצים שלך</strong> — לא צריך להעתיק קוד ולהדביק בצ'אט</li>
+                <li><strong>הוא יכול לערוך קוד ישירות</strong> — לא רק להציע, אלא באמת לשנות קבצים</li>
+                <li><strong>הוא מריץ פקודות</strong> — בודק אם הקוד עובד, מתקין חבילות, מריץ טסטים</li>
+                <li><strong>הוא מחובר לכלים</strong> — Gmail, Calendar, WhatsApp, GitHub ועוד</li>
+                <li><strong>הוא עובד בלופ</strong> — מנסה משהו, רואה שגיאה, מתקן, ממשיך. בדיוק כמו מפתח אמיתי.</li>
+            </ul>
+
+            <p class="info"><strong>בקיצור:</strong> ChatGPT הוא <em>יועץ</em>. Claude Code הוא <em>עובד</em>.</p>
+
+            <h3>השוואה מפורטת</h3>
+            <table>
+                <tr>
+                    <th>תכונה</th>
+                    <th>ChatGPT</th>
+                    <th>Claude.ai</th>
+                    <th>Claude Code</th>
+                </tr>
+                <tr>
+                    <td><strong>סוג</strong></td>
+                    <td>צ'אט בדפדפן</td>
+                    <td>צ'אט בדפדפן</td>
+                    <td>CLI בטרמינל</td>
+                </tr>
+                <tr>
+                    <td><strong>עורך קבצים</strong></td>
+                    <td style="color: var(--accent-orange);">לא</td>
+                    <td style="color: var(--accent-orange);">לא</td>
+                    <td style="color: var(--accent-cyan);">כן, ישירות</td>
+                </tr>
+                <tr>
+                    <td><strong>מריץ פקודות</strong></td>
+                    <td style="color: var(--accent-orange);">לא</td>
+                    <td style="color: var(--accent-orange);">לא</td>
+                    <td style="color: var(--accent-cyan);">כן</td>
+                </tr>
+                <tr>
+                    <td><strong>מחובר לכלים</strong></td>
+                    <td>חלקית (plugins)</td>
+                    <td>חלקית</td>
+                    <td style="color: var(--accent-cyan);">מלא (MCP)</td>
+                </tr>
+                <tr>
+                    <td><strong>עובד על הפרויקט שלך</strong></td>
+                    <td style="color: var(--accent-orange);">לא</td>
+                    <td style="color: var(--accent-orange);">לא</td>
+                    <td style="color: var(--accent-cyan);">כן, על הקבצים האמיתיים</td>
+                </tr>
+                <tr>
+                    <td><strong>מתקן שגיאות לבד</strong></td>
+                    <td style="color: var(--accent-orange);">לא</td>
+                    <td style="color: var(--accent-orange);">לא</td>
+                    <td style="color: var(--accent-cyan);">כן (לופ אוטומטי)</td>
+                </tr>
+                <tr>
+                    <td><strong>מחיר</strong></td>
+                    <td>חינם / $20/חודש</td>
+                    <td>חינם / $20/חודש</td>
+                    <td>תשלום לפי שימוש (API)</td>
+                </tr>
+                <tr>
+                    <td><strong>למי מתאים</strong></td>
+                    <td>שיחות, שאלות כלליות</td>
+                    <td>כתיבה, ניתוח מסמכים</td>
+                    <td>בניית פרויקטים, אוטומציות</td>
+                </tr>
+            </table>
+
+            <h3>אנלוגיה אחרונה</h3>
+            <p>חישבו על שיפוץ דירה:</p>
+            <ul>
+                <li><strong>ChatGPT</strong> = אדריכל שמסביר לכם מה לעשות (אתם בונים לבד)</li>
+                <li><strong>Claude.ai</strong> = אדריכל עם שרטוטים (עדיין אתם בונים)</li>
+                <li><strong>Claude Code</strong> = קבלן שמגיע עם צוות, כלים, ובונה — ואתם רק אומרים מה אתם רוצים</li>
+            </ul>
+        </div>
+
+        <!-- ============================================ -->
+        <!-- Section 4: How it Works -->
+        <!-- ============================================ -->
+        <div class="card" id="how-it-works">
+            <h2>⚙️ איך זה עובד מאחורי הקלעים</h2>
+
+            <p>בואו נבין מה קורה מהרגע שאתם כותבים משהו בטרמינל ועד שאתם רואים תוצאה. זה פשוט יותר ממה שנדמה.</p>
+
+            <h3>הזרימה — צעד אחר צעד</h3>
+            <div class="diagram">אתה כותב בטרמינל:  "תבנה לי אתר"
+                     |
+                     v
+Claude Code קורא את CLAUDE.md (ההוראות האישיות שלך)
+                     |
+                     v
+שולח את הבקשה ל-Anthropic API (שרת בענן)
+                     |
+                     v
+Claude (ה"מוח") מנתח את הבקשה וחושב על פתרון
+                     |
+                     v
+Claude Code מקבל תשובה ומבצע פעולות:
+  |-- יוצר קבצים חדשים
+  |-- כותב קוד
+  |-- מריץ פקודות בטרמינל
+  |-- בודק שהכל עובד (אין שגיאות)
+  |-- אם יש שגיאה --> חוזר ומתקן!
+                     |
+                     v
+אתה רואה את התוצאה המוכנה!</div>
+
+            <h3>הנקודה הכי חשובה: הלופ</h3>
+            <p>מה שהופך את Claude Code למיוחד הוא <strong>הלופ האוטומטי</strong>. בן אדם רגיל שמשתמש ב-ChatGPT עושה ככה:</p>
+            <ol>
+                <li>שואל שאלה</li>
+                <li>מקבל תשובה</li>
+                <li>מעתיק קוד</li>
+                <li>מדביק בפרויקט</li>
+                <li>רואה שגיאה</li>
+                <li>חוזר ל-ChatGPT ושואל "למה זה לא עובד?"</li>
+                <li>חוזר על זה 10 פעמים...</li>
+            </ol>
+
+            <p>Claude Code עושה את <strong>כל התהליך הזה לבד</strong>. הוא כותב קוד, מריץ, רואה שגיאה, מתקן, מריץ שוב — עד שזה עובד. בדיוק כמו מפתח אמיתי.</p>
+
+            <h3>טוקנים ועלויות — כמה זה עולה?</h3>
+            <p>AI סופר טקסט ב"טוקנים". בערך <strong>מילה אחת = 1.3 טוקנים</strong>. ככה מחשבים עלות:</p>
+
+            <table>
+                <tr>
+                    <th>מודל</th>
+                    <th>מחיר (1 מיליון טוקנים)</th>
+                    <th>זה כמו...</th>
+                </tr>
+                <tr>
+                    <td><strong>Claude Sonnet</strong> (מהיר)</td>
+                    <td>$3 קלט / $15 פלט</td>
+                    <td>הכי משתלם ליום-יום</td>
+                </tr>
+                <tr>
+                    <td><strong>Claude Opus</strong> (חכם)</td>
+                    <td>$15 קלט / $75 פלט</td>
+                    <td>למשימות מורכבות</td>
+                </tr>
+            </table>
+
+            <h4>בפועל — כמה זה עולה?</h4>
+            <ul>
+                <li><strong>שיחה רגילה</strong> (שאלה ותשובה): 1-5 סנט</li>
+                <li><strong>סשן עבודה</strong> (בניית פיצ'ר): 10-50 סנט</li>
+                <li><strong>פרויקט שלם</strong> (אתר מאפס): $1-5</li>
+                <li><strong>ממוצע יומי</strong>: $0.50-$3</li>
+            </ul>
+
+            <p class="success"><strong>עסקת חייכם:</strong> מפתח שעובד בשבילכם תמורת כמה שקלים ביום. מפתח אנושי עם יכולות דומות עולה 200-500 שקל לשעה.</p>
+        </div>
+
+        <!-- ============================================ -->
+        <!-- Section 5: Installation -->
+        <!-- ============================================ -->
+        <div class="card" id="install">
+            <h2>📥 התקנת Claude Code — צעד אחר צעד</h2>
+
+            <p>עכשיו מגיע החלק המעשי. נתקין את Claude Code על המחשב שלכם. עקבו אחרי כל שלב — אם משהו לא עובד, קראו את ההודעה ותבדקו שעשיתם בדיוק מה שכתוב.</p>
+
+            <h3>שלב 1: בדיקה — האם Node.js מותקן?</h3>
+            <p>Node.js הוא ה"מנוע" שמפעיל את Claude Code. בלעדיו, Claude Code לא יכול לרוץ. בואו נבדוק אם הוא כבר מותקן:</p>
+            <p>פתחו את הטרמינל (<code>Cmd + Space</code> → כתבו <code>Terminal</code> → Enter) והקלידו:</p>
+            <pre><code>node --version</code></pre>
+
+            <p class="success">אם ראיתם מספר גרסה (למשל <code>v20.11.0</code>) — מעולה! Node.js מותקן. קפצו לשלב 2.</p>
+
+            <p class="warning">אם ראיתם <code>command not found</code> — צריך להתקין. המשיכו לקרוא:</p>
+
+            <h4>התקנת Node.js (אם לא מותקן)</h4>
+            <p><strong>אופציה א' — דרך Homebrew (מומלץ למשתמשי Mac):</strong></p>
+            <pre><code># קודם נתקין Homebrew (אם אין)
+/bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
+
+# ואז Node.js
+brew install node</code></pre>
+
+            <p><strong>אופציה ב' — הורדה מהאתר:</strong></p>
+            <p>לכו ל-<a href="https://nodejs.org" target="_blank">nodejs.org</a>, הורידו את הגרסה "LTS" (יציבה), התקינו כמו כל תוכנה רגילה.</p>
+
+            <p><strong>בדיקה:</strong></p>
+            <pre><code>node --version
+npm --version</code></pre>
+            <p class="success">אם שתי הפקודות מחזירות מספרים — הכל מותקן. יופי!</p>
+
+            <h3>שלב 2: התקנת Claude Code</h3>
+            <p>עכשיו נתקין את Claude Code עצמו. הקלידו בטרמינל:</p>
+            <pre><code>npm install -g @anthropic-ai/claude-code</code></pre>
+
+            <p><strong>מה כל חלק אומר?</strong></p>
+            <ul>
+                <li><code>npm</code> — מנהל החבילות (ה-"חנות" של Node.js)</li>
+                <li><code>install</code> — להתקין</li>
+                <li><code>-g</code> — global = זמין מכל מקום במחשב</li>
+                <li><code>@anthropic-ai/claude-code</code> — שם החבילה (של חברת Anthropic)</li>
+            </ul>
+
+            <p class="warning">אם מופיעה שגיאת הרשאות (EACCES), נסו עם <code>sudo</code>:<br><code>sudo npm install -g @anthropic-ai/claude-code</code><br>והקלידו את הסיסמה של המחשב.</p>
+
+            <h3>שלב 3: אימות שההתקנה הצליחה</h3>
+            <pre><code>claude --version</code></pre>
+            <p class="success">אם ראיתם מספר גרסה — מעולה! Claude Code מותקן על המחשב שלכם.</p>
+
+            <h3>שלב 4: הפעלה ראשונה</h3>
+            <pre><code>cd ~/Desktop
+claude</code></pre>
+
+            <p><strong>מה יקרה:</strong></p>
+            <ol>
+                <li>Claude Code ייפתח בטרמינל</li>
+                <li>בפעם הראשונה — ייפתח דפדפן ויבקש מכם <strong>להתחבר לחשבון Anthropic</strong></li>
+                <li>אם אין לכם חשבון — תצרו אחד (ראו שלב 5)</li>
+                <li>אחרי ההתחברות — חזרו לטרמינל ותראו שורת פקודה מוכנה</li>
+            </ol>
+
+            <h3>שלב 5: יצירת חשבון Anthropic (אם אין)</h3>
+            <ol>
+                <li>לכו ל-<a href="https://console.anthropic.com" target="_blank">console.anthropic.com</a></li>
+                <li>הירשמו (Sign Up) עם מייל</li>
+                <li>הוסיפו אמצעי תשלום (כרטיס אשראי)</li>
+                <li>טענו קרדיט — <strong>$5 מספיקים לשבועות של עבודה</strong></li>
+            </ol>
+
+            <p>לחלופין, אם יש לכם מנוי Claude Pro ($20/חודש), תוכלו להשתמש ב:</p>
+            <pre><code>claude login</code></pre>
+            <p>זה יפתח דפדפן ויחבר אתכם דרך OAuth (התחברות אוטומטית).</p>
+
+            <h3>שלב 6: השיחה הראשונה!</h3>
+            <p>עכשיו בואו ננסה. הקלידו כל אחת מהפקודות האלה:</p>
+
+            <pre><code># שיחה פשוטה
+claude "מה השעה?"
+
+# יצירת קובץ
+claude "צור קובץ hello.txt עם הטקסט: שלום עולם, אני משתמש ב-AI!"
+
+# שאלה טכנית
+claude "תסביר לי מה זה Git ב-3 משפטים פשוטים"
+
+# שיחה אינטראקטיבית (נשאר פתוח)
+claude</code></pre>
+
+            <p class="success"><strong>זהו!</strong> יש לכם AI agent שיושב בטרמינל שלכם ומוכן לעבוד. מכאן והלאה — רק כיף.</p>
+        </div>
+
+        <!-- ============================================ -->
+        <!-- Section 6: What Can Do -->
+        <!-- ============================================ -->
+        <div class="card" id="what-can-do">
+            <h2>🎮 10 דברים שאפשר לעשות עכשיו</h2>
+
+            <p>עכשיו שיש לכם Claude Code מותקן, הנה 10 דברים שאפשר לנסות <strong>מיד</strong>. כל אחד עם פקודה שפשוט מעתיקים ומריצים:</p>
+
+            <div class="numbered-item">
+                <div class="num">1</div>
+                <div class="content">
+                    <strong>לשאול שאלות</strong>
+                    <p>כמו Google, אבל עם תשובות מסודרות ומותאמות אישית.</p>
+                    <pre><code>claude "מה ההבדל בין React ל-Vue? תסביר כמו לילד בן 10"</code></pre>
+                </div>
+            </div>
+
+            <div class="numbered-item">
+                <div class="num">2</div>
+                <div class="content">
+                    <strong>ליצור קבצים</strong>
+                    <p>אפילו דפי HTML שלמים — פשוט תבקשו.</p>
+                    <pre><code>claude "צור קובץ HTML עם דף נחיתה יפה לחנות פרחים. עיצוב מודרני עם צבעים חמים."</code></pre>
+                </div>
+            </div>
+
+            <div class="numbered-item">
+                <div class="num">3</div>
+                <div class="content">
+                    <strong>לערוך קוד קיים</strong>
+                    <p>יש קוד עם באג? Claude Code ימצא ויתקן.</p>
+                    <pre><code>claude "תפתח את הקובץ app.js ותתקן את הבאג — הכפתור לא עובד"</code></pre>
+                </div>
+            </div>
+
+            <div class="numbered-item">
+                <div class="num">4</div>
+                <div class="content">
+                    <strong>לסכם מסמכים</strong>
+                    <p>מסמך ארוך? תנו ל-Claude Code לקרוא ולסכם.</p>
+                    <pre><code>claude "תקרא את הקובץ README.md ותסכם אותו ב-5 נקודות"</code></pre>
+                </div>
+            </div>
+
+            <div class="numbered-item">
+                <div class="num">5</div>
+                <div class="content">
+                    <strong>לכתוב מיילים</strong>
+                    <p>מקצועי, אמפתי, רשמי — כל טון שתבקשו.</p>
+                    <pre><code>claude "תכתוב מייל מקצועי ללקוח שמתלונן על עיכוב באספקה. טון אמפתי אבל מקצועי."</code></pre>
+                </div>
+            </div>
+
+            <div class="numbered-item">
+                <div class="num">6</div>
+                <div class="content">
+                    <strong>לבנות אתרים</strong>
+                    <p>אתר שלם מאפס — HTML, CSS, JavaScript, הכל.</p>
+                    <pre><code>claude "תבנה אתר תדמית לחברת פיתוח תוכנה. עיצוב כהה, מודרני, עם 3 עמודים: בית, שירותים, צור קשר."</code></pre>
+                </div>
+            </div>
+
+            <div class="numbered-item">
+                <div class="num">7</div>
+                <div class="content">
+                    <strong>לנתח נתונים</strong>
+                    <p>יש קובץ CSV? Claude Code יפתח, ינתח, ויסביר.</p>
+                    <pre><code>claude "תנתח את הנתונים בקובץ data.csv — מה המגמה? מה הממוצעים? יש משהו חריג?"</code></pre>
+                </div>
+            </div>
+
+            <div class="numbered-item">
+                <div class="num">8</div>
+                <div class="content">
+                    <strong>לחפש בקוד</strong>
+                    <p>פרויקט גדול עם מאות קבצים? Claude Code ימצא הכל.</p>
+                    <pre><code>claude "תמצא איפה מוגדרת הפונקציה login בפרויקט ותסביר לי מה היא עושה"</code></pre>
+                </div>
+            </div>
+
+            <div class="numbered-item">
+                <div class="num">9</div>
+                <div class="content">
+                    <strong>ליצור אוטומציות</strong>
+                    <p>סקריפטים שרצים לבד — חוסכים שעות.</p>
+                    <pre><code>claude "תבנה סקריפט Python ששולח מייל סיכום כל בוקר ב-8:00"</code></pre>
+                </div>
+            </div>
+
+            <div class="numbered-item">
+                <div class="num">10</div>
+                <div class="content">
+                    <strong>לנהל Git</strong>
+                    <p>שמירת גרסאות, העלאה ל-GitHub — בלי לזכור פקודות.</p>
+                    <pre><code>claude "תעשה commit עם הודעה שמתארת את השינויים, ואז push ל-GitHub"</code></pre>
+                </div>
+            </div>
+
+            <p class="info"><strong>טיפ מקצועי:</strong> אפשר גם להיכנס למצב שיחה אינטראקטיבי (פשוט הקלידו <code>claude</code> בלי ציטוטים) — ואז לשוחח הלוך וחזור, כמו צ'אט. ככה עובדים על פרויקטים שלמים.</p>
+        </div>
+
+        <!-- ============================================ -->
+        <!-- Section 7: Tips -->
+        <!-- ============================================ -->
+        <div class="card" id="tips">
+            <h2>💡 טיפים לשיחה טובה עם Claude</h2>
+
+            <p>AI הוא חכם, אבל הוא לא קורא מחשבות. ככל שתהיו <strong>יותר ברורים</strong> במה שאתם רוצים — ככה התוצאה תהיה יותר טובה. הנה הכללים:</p>
+
+            <h3>כלל 1: כתבו בעברית — Claude מבין מצוין</h3>
+            <p>אין סיבה לכתוב באנגלית. Claude מבין עברית ברמה גבוהה מאוד. כתבו בשפה שנוחה לכם.</p>
+
+            <h3>כלל 2: תהיו ספציפיים</h3>
+            <p>ההבדל בין prompt טוב ל-prompt גרוע הוא ההבדל בין תוצאה מדהימה לתוצאה בינונית:</p>
+
+            <div class="good-bad">
+                <div class="bad">
+                    <p style="color: var(--text-secondary);">"תבנה טופס"</p>
+                </div>
+                <div class="good">
+                    <p style="color: var(--text-secondary);">"תבנה טופס יצירת קשר עם שדות: שם מלא, מייל, טלפון, ותיבת הודעה. עיצוב כהה, עברית RTL, עם ולידציה."</p>
+                </div>
+            </div>
+
+            <div class="good-bad">
+                <div class="bad">
+                    <p style="color: var(--text-secondary);">"תכתוב מייל"</p>
+                </div>
+                <div class="good">
+                    <p style="color: var(--text-secondary);">"תכתוב מייל ללקוח שמתלונן על עיכוב. טון מקצועי ואמפתי. תציע פיצוי של 10% הנחה."</p>
+                </div>
+            </div>
+
+            <h3>כלל 3: תנו הקשר</h3>
+            <p>Claude עובד הכי טוב כשהוא מבין את התמונה הרחבה:</p>
+            <pre><code>claude "אני בונה CRM לחברת אנרגיה סולארית בישראל.
+המערכת בנויה עם React + TypeScript + Tailwind.
+הנתונים נשמרים ב-Supabase.
+עכשיו אני צריך דף שמציג את כל הפרויקטים בטבלה עם סינון לפי סטטוס."</code></pre>
+
+            <h3>כלל 4: תבקשו לתקן</h3>
+            <p>משהו לא יצא כמו שרציתם? <strong>זה בסדר גמור.</strong> פשוט אמרו מה לשנות:</p>
+            <ul>
+                <li>"הכפתור קטן מדי — תגדיל אותו"</li>
+                <li>"הצבעים חזקים מדי — תעשה יותר עדין"</li>
+                <li>"חסרה ולידציה בשדה המייל — תוסיף"</li>
+                <li>"תשנה את הטקסט לעברית"</li>
+            </ul>
+
+            <h3>כלל 5: השתמשו ב-CLAUDE.md</h3>
+            <p><strong>CLAUDE.md</strong> הוא קובץ קסם. אתם יוצרים אותו בתיקיית הפרויקט, וכל פעם ש-Claude Code נפתח — הוא קורא אותו ראשון. ככה הוא "מכיר" אתכם.</p>
+
+            <h4>דוגמה לקובץ CLAUDE.md בסיסי:</h4>
+            <div class="claudemd-example">
+                <pre style="margin: 0; border: none; box-shadow: none; background: transparent;"><code># Claude Instructions
+
+## Language
+- Hebrew primary, English for code and docs
+
+## Style Preferences
+- Dark mode always
+- Modern design, clean spacing
+- Use emojis sparingly
+
+## Tech Stack
+- React + TypeScript + Tailwind CSS
+- Supabase for backend
+- Deploy on Vercel
+
+## Rules
+- Always support RTL (right-to-left)
+- Comment code in Hebrew
+- Test everything before saying "done"</code></pre>
+            </div>
+
+            <p>כדי ליצור CLAUDE.md לפרויקט שלכם:</p>
+            <pre><code>cd ~/Desktop/my-project
+claude "צור קובץ CLAUDE.md עם הוראות בסיסיות: עברית ראשית, dark mode, React + Tailwind"</code></pre>
+
+            <h3>כלל 6: תנו ל-Claude Code לנסות</h3>
+            <p>אל תנסו לשלוט בכל צעד. תנו לו את המשימה ותנו לו לעבוד. הוא ירוץ, יבדוק, יתקן — זה מה שהוא עושה הכי טוב.</p>
+
+            <p class="info"><strong>זכרו:</strong> אין "שאלות טיפשיות" עם AI. תשאלו, תנסו, תלמדו. ככל שתשתמשו יותר — ככה תהיו יותר טובים.</p>
+        </div>
+
+        <!-- ============================================ -->
+        <!-- Section 8: Next Steps -->
+        <!-- ============================================ -->
+        <div class="card" id="next">
+            <h2>🗺️ לאן ממשיכים?</h2>
+
+            <p>סיימתם את מדריך אפס — עכשיו אתם מכירים את המושגים, מבינים איך AI עובד, ויש לכם Claude Code מותקן. הנה הצעד הבא:</p>
+
+            <div class="next-grid">
+                <a class="next-card" href="guide-1-setup.html">
+                    <div class="next-icon">📋</div>
+                    <h4>מדריך הגדרות ראשוניות</h4>
+                    <p>חיבור GitHub, Gmail, Skills, הרשאות — כל מה שצריך להגדיר פעם אחת כדי ש-Claude Code יעבוד במלוא הכוח.</p>
+                    <span class="next-badge ready">מוכן לקריאה</span>
+                </a>
+
+                <a class="next-card" href="agents-guide.html">
+                    <div class="next-icon">🤖</div>
+                    <h4>מדריך בניית AI Agents</h4>
+                    <p>בניית סוכנים חכמים — Morning Briefing (פודקאסט בוקר אוטומטי) + Email Scanner (סורק מיילים חכם).</p>
+                    <span class="next-badge ready">מוכן לקריאה</span>
+                </a>
+
+                <div class="next-card" style="cursor: default; opacity: 0.7;">
+                    <div class="next-icon">🚀</div>
+                    <h4>מדריכים מתקדמים</h4>
+                    <p>WhatsApp Bot, בניית CRM, ניהול פרויקטים, Deploy ל-Vercel, ועוד — הכל צעד-אחר-צעד.</p>
+                    <span class="next-badge soon">בקרוב...</span>
+                </div>
+            </div>
+
+            <h3>מפת הדרך המלאה</h3>
+            <table>
+                <tr>
+                    <th>מדריך</th>
+                    <th>מה תלמדו</th>
+                    <th>סטטוס</th>
+                </tr>
+                <tr>
+                    <td><strong>מדריך 0 — בסיסי</strong></td>
+                    <td>מושגים, התקנה, שיחה ראשונה (אתם כאן!)</td>
+                    <td style="color: var(--accent-cyan);">אתם כאן</td>
+                </tr>
+                <tr>
+                    <td><strong>מדריך 1 — הגדרות</strong></td>
+                    <td>GitHub, Gmail, Skills, CLAUDE.md, הרשאות</td>
+                    <td style="color: var(--accent-cyan);">מוכן</td>
+                </tr>
+                <tr>
+                    <td><strong>מדריך 2 — Agents</strong></td>
+                    <td>Morning Briefing, Email Scanner, Telegram Bot</td>
+                    <td style="color: var(--accent-cyan);">מוכן</td>
+                </tr>
+                <tr>
+                    <td><strong>מדריך 3 — פרויקטים</strong></td>
+                    <td>בניית אתר, CRM, Dashboard מאפס</td>
+                    <td style="color: var(--accent-orange);">בקרוב</td>
+                </tr>
+                <tr>
+                    <td><strong>מדריך 4 — Deploy</strong></td>
+                    <td>Vercel, Supabase, Domain, SSL</td>
+                    <td style="color: var(--accent-orange);">בקרוב</td>
+                </tr>
+                <tr>
+                    <td><strong>מדריך 5 — WhatsApp</strong></td>
+                    <td>בוט WhatsApp, התראות, אוטומציות</td>
+                    <td style="color: var(--accent-orange);">בקרוב</td>
+                </tr>
+            </table>
+
+            <p class="success"><strong>המסע רק מתחיל!</strong> יש לכם את הבסיס — עכשיו הכל אפשרי. כל פרויקט שתחלמו עליו, Claude Code יכול לעזור לכם לבנות. פשוט תתחילו.</p>
+        </div>
+
+        <!-- Footer -->
+        <footer>
+            <p><strong>נבנה על ידי:</strong> Kaniel Tordjman (<a href="https://github.com/kaniel149" target="_blank">@kaniel149</a>)</p>
+            <p><strong>טכנולוגיות:</strong> Claude Code &bull; Anthropic API &bull; Node.js</p>
+            <p><strong>רישיון:</strong> MIT — חופשי לשימוש, העתקה, ושיפור</p>
+            <p style="margin-top: 2rem;">שאלות? שלחו מייל ל-<a href="mailto:k@kanielt.com">k@kanielt.com</a></p>
+            <p style="margin-top: 2rem; font-size: 1.5rem;">בהצלחה!</p>
+        </footer>
+    </div>
+</body>
+</html>

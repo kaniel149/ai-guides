@@ -1,0 +1,1489 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🔧 מדריך הגדרות ראשוניות — GitHub, Gmail, Skills, הרשאות</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Assistant:wght@300;400;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --bg-dark: #0a0a0f;
+            --bg-card: #16161d;
+            --bg-code: #1a1a24;
+            --accent-cyan: #00ffcc;
+            --accent-purple: #8b5cf6;
+            --accent-orange: #ff6b35;
+            --text-primary: #e8e8ea;
+            --text-secondary: #a8a8b0;
+            --text-muted: #68686f;
+            --border: rgba(255, 255, 255, 0.1);
+            --shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+        }
+
+        body {
+            background: var(--bg-dark);
+            color: var(--text-primary);
+            font-family: 'Assistant', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            line-height: 1.7;
+            overflow-x: hidden;
+        }
+
+        /* Animated gradient background */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background:
+                radial-gradient(ellipse at 20% 30%, rgba(139, 92, 246, 0.15) 0%, transparent 50%),
+                radial-gradient(ellipse at 80% 70%, rgba(0, 255, 204, 0.1) 0%, transparent 50%);
+            z-index: -1;
+            animation: gradientShift 20s ease infinite;
+        }
+
+        @keyframes gradientShift {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.8; transform: scale(1.1); }
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 3rem 2rem;
+        }
+
+        /* Hero Section */
+        .hero {
+            text-align: center;
+            padding: 4rem 0;
+            margin-bottom: 4rem;
+            position: relative;
+        }
+
+        .hero::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 200px;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, var(--accent-cyan), transparent);
+        }
+
+        .hero h1 {
+            font-size: clamp(2rem, 5vw, 3.5rem);
+            font-weight: 800;
+            background: linear-gradient(135deg, var(--accent-cyan), var(--accent-purple));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 1.5rem;
+            letter-spacing: -0.02em;
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            color: var(--text-secondary);
+            max-width: 700px;
+            margin: 0 auto;
+            line-height: 1.6;
+        }
+
+        .hero .guide-number {
+            display: inline-block;
+            background: linear-gradient(135deg, rgba(139, 92, 246, 0.3), rgba(0, 255, 204, 0.15));
+            border: 1px solid var(--accent-purple);
+            border-radius: 20px;
+            padding: 0.4rem 1.2rem;
+            font-size: 0.95rem;
+            font-weight: 600;
+            color: var(--accent-cyan);
+            margin-bottom: 1.5rem;
+        }
+
+        /* Cards */
+        .card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            padding: 2.5rem;
+            margin-bottom: 2rem;
+            box-shadow: var(--shadow);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background: linear-gradient(90deg, var(--accent-cyan), var(--accent-purple));
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform 0.5s ease;
+        }
+
+        .card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .card:hover {
+            transform: translateY(-4px);
+            border-color: rgba(139, 92, 246, 0.3);
+        }
+
+        h2 {
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+            color: var(--accent-cyan);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        h3 {
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin: 2rem 0 1rem;
+            color: var(--text-primary);
+        }
+
+        h4 {
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin: 1.5rem 0 1rem;
+            color: var(--accent-purple);
+        }
+
+        p {
+            margin-bottom: 1rem;
+            color: var(--text-secondary);
+        }
+
+        /* Code blocks */
+        pre {
+            background: var(--bg-code);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 1.5rem;
+            margin: 1.5rem 0;
+            overflow-x: auto;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.9rem;
+            line-height: 1.6;
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.3);
+            direction: ltr;
+            text-align: left;
+        }
+
+        code {
+            font-family: 'JetBrains Mono', monospace;
+            background: rgba(139, 92, 246, 0.15);
+            padding: 0.2rem 0.5rem;
+            border-radius: 4px;
+            font-size: 0.9em;
+            color: var(--accent-cyan);
+            direction: ltr;
+            unicode-bidi: embed;
+        }
+
+        pre code {
+            background: none;
+            padding: 0;
+            color: var(--text-primary);
+        }
+
+        /* Lists */
+        ul, ol {
+            margin: 1rem 0 1rem 2rem;
+            color: var(--text-secondary);
+        }
+
+        li {
+            margin: 0.5rem 0;
+        }
+
+        /* Tables */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 2rem 0;
+            background: var(--bg-code);
+            border-radius: 12px;
+            overflow: hidden;
+        }
+
+        th {
+            background: linear-gradient(135deg, rgba(139, 92, 246, 0.3), rgba(0, 255, 204, 0.2));
+            padding: 1rem;
+            text-align: right;
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+
+        td {
+            padding: 1rem;
+            border-top: 1px solid var(--border);
+            color: var(--text-secondary);
+        }
+
+        tr:hover {
+            background: rgba(139, 92, 246, 0.05);
+        }
+
+        /* Architecture diagram */
+        .diagram {
+            background: var(--bg-code);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 2rem;
+            margin: 2rem 0;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.85rem;
+            line-height: 1.8;
+            color: var(--text-secondary);
+            white-space: pre;
+            overflow-x: auto;
+            direction: ltr;
+            text-align: center;
+        }
+
+        /* Badges */
+        .badge {
+            display: inline-block;
+            padding: 0.4rem 1rem;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin: 0.25rem;
+            background: linear-gradient(135deg, rgba(139, 92, 246, 0.2), rgba(0, 255, 204, 0.1));
+            border: 1px solid var(--accent-purple);
+            color: var(--accent-cyan);
+        }
+
+        /* Warning boxes */
+        .warning {
+            background: linear-gradient(135deg, rgba(255, 107, 53, 0.1), rgba(255, 107, 53, 0.05));
+            border-right: 4px solid var(--accent-orange);
+            border-radius: 8px;
+            padding: 1.5rem;
+            margin: 1.5rem 0;
+        }
+
+        .warning::before {
+            content: '\26A0\FE0F';
+            font-size: 1.5rem;
+            margin-left: 0.5rem;
+        }
+
+        /* Success boxes */
+        .success {
+            background: linear-gradient(135deg, rgba(0, 255, 204, 0.1), rgba(0, 255, 204, 0.05));
+            border-right: 4px solid var(--accent-cyan);
+            border-radius: 8px;
+            padding: 1.5rem;
+            margin: 1.5rem 0;
+        }
+
+        .success::before {
+            content: '\2705';
+            font-size: 1.5rem;
+            margin-left: 0.5rem;
+        }
+
+        /* Info boxes */
+        .info {
+            background: linear-gradient(135deg, rgba(139, 92, 246, 0.1), rgba(139, 92, 246, 0.05));
+            border-right: 4px solid var(--accent-purple);
+            border-radius: 8px;
+            padding: 1.5rem;
+            margin: 1.5rem 0;
+        }
+
+        .info::before {
+            content: '\1F4A1';
+            font-size: 1.5rem;
+            margin-left: 0.5rem;
+        }
+
+        /* Navigation */
+        .nav {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 1.5rem;
+            margin-bottom: 2rem;
+            box-shadow: var(--shadow);
+        }
+
+        .nav h3 {
+            margin-top: 0;
+            font-size: 1.2rem;
+            color: var(--accent-purple);
+        }
+
+        .nav a {
+            display: block;
+            padding: 0.5rem 0;
+            color: var(--text-secondary);
+            text-decoration: none;
+            transition: color 0.2s;
+        }
+
+        .nav a:hover {
+            color: var(--accent-cyan);
+        }
+
+        /* Skill cards grid */
+        .skill-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 1.2rem;
+            margin: 2rem 0;
+        }
+
+        .skill-card {
+            background: var(--bg-code);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 1.5rem;
+            transition: all 0.3s ease;
+        }
+
+        .skill-card:hover {
+            border-color: rgba(0, 255, 204, 0.3);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
+        }
+
+        .skill-card .skill-name {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: var(--accent-cyan);
+            margin-bottom: 0.5rem;
+        }
+
+        .skill-card .skill-desc {
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .skill-card .skill-example {
+            color: var(--text-muted);
+            font-size: 0.85rem;
+            font-style: italic;
+        }
+
+        /* Permission cards */
+        .perm-row {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 1.2rem 1.5rem;
+            background: var(--bg-code);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            margin: 0.8rem 0;
+        }
+
+        .perm-icon {
+            font-size: 1.8rem;
+            flex-shrink: 0;
+        }
+
+        .perm-details {
+            flex: 1;
+        }
+
+        .perm-details strong {
+            color: var(--text-primary);
+            display: block;
+            font-size: 1.1rem;
+        }
+
+        .perm-details span {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+        }
+
+        /* Progress cards */
+        .progress-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 1.2rem;
+            margin: 2rem 0;
+        }
+
+        .progress-card {
+            background: var(--bg-code);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 1.8rem;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .progress-card:hover {
+            border-color: rgba(139, 92, 246, 0.3);
+            transform: translateY(-2px);
+        }
+
+        .progress-card.completed {
+            border-color: rgba(0, 255, 204, 0.2);
+        }
+
+        .progress-card.current {
+            border-color: rgba(139, 92, 246, 0.4);
+            box-shadow: 0 0 20px rgba(139, 92, 246, 0.15);
+        }
+
+        .progress-card.next-up {
+            border-color: rgba(255, 107, 53, 0.2);
+        }
+
+        .progress-card .progress-status {
+            font-size: 1.3rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .progress-card .progress-title {
+            font-weight: 700;
+            font-size: 1.15rem;
+            color: var(--text-primary);
+            margin-bottom: 0.4rem;
+        }
+
+        .progress-card .progress-desc {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        /* Step counter */
+        .step-num {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 32px;
+            height: 32px;
+            background: linear-gradient(135deg, var(--accent-purple), var(--accent-cyan));
+            border-radius: 50%;
+            color: #0a0a0f;
+            font-weight: 700;
+            font-size: 0.9rem;
+            margin-left: 0.7rem;
+            flex-shrink: 0;
+        }
+
+        .step-row {
+            display: flex;
+            align-items: flex-start;
+            margin: 1rem 0;
+        }
+
+        .step-content {
+            flex: 1;
+        }
+
+        .step-content strong {
+            color: var(--text-primary);
+        }
+
+        /* Claude.md example */
+        .claudemd-example {
+            background: var(--bg-code);
+            border: 1px solid rgba(0, 255, 204, 0.2);
+            border-radius: 12px;
+            padding: 2rem;
+            margin: 1.5rem 0;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.85rem;
+            line-height: 1.7;
+            color: var(--text-secondary);
+            direction: ltr;
+            text-align: left;
+            white-space: pre-wrap;
+        }
+
+        .claudemd-example .cm-heading {
+            color: var(--accent-cyan);
+            font-weight: 600;
+        }
+
+        .claudemd-example .cm-subheading {
+            color: var(--accent-purple);
+            font-weight: 600;
+        }
+
+        .claudemd-example .cm-comment {
+            color: var(--text-muted);
+        }
+
+        /* Animations */
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .card {
+            animation: slideIn 0.6s ease backwards;
+        }
+
+        .card:nth-child(1) { animation-delay: 0.1s; }
+        .card:nth-child(2) { animation-delay: 0.2s; }
+        .card:nth-child(3) { animation-delay: 0.3s; }
+
+        /* Permission dialog mock */
+        .permission-dialog {
+            background: #1e1e2a;
+            border: 1px solid rgba(139, 92, 246, 0.3);
+            border-radius: 14px;
+            padding: 1.5rem 2rem;
+            margin: 1.5rem 0;
+            max-width: 500px;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.85rem;
+            direction: ltr;
+            text-align: left;
+        }
+
+        .permission-dialog .dialog-title {
+            color: var(--accent-orange);
+            font-weight: 600;
+            margin-bottom: 0.8rem;
+        }
+
+        .permission-dialog .dialog-file {
+            color: var(--accent-cyan);
+            margin-bottom: 1rem;
+        }
+
+        .permission-dialog .dialog-buttons {
+            display: flex;
+            gap: 0.6rem;
+        }
+
+        .permission-dialog .dialog-buttons span {
+            padding: 0.4rem 1rem;
+            border-radius: 8px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            cursor: default;
+        }
+
+        .btn-allow {
+            background: rgba(0, 255, 204, 0.15);
+            border: 1px solid var(--accent-cyan);
+            color: var(--accent-cyan);
+        }
+
+        .btn-deny {
+            background: rgba(255, 107, 53, 0.15);
+            border: 1px solid var(--accent-orange);
+            color: var(--accent-orange);
+        }
+
+        .btn-always {
+            background: rgba(139, 92, 246, 0.15);
+            border: 1px solid var(--accent-purple);
+            color: var(--accent-purple);
+        }
+
+        /* Links */
+        a {
+            color: var(--accent-cyan);
+            text-decoration: none;
+            transition: color 0.2s;
+        }
+
+        a:hover {
+            color: var(--accent-purple);
+            text-decoration: underline;
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 3rem 2rem;
+            margin-top: 4rem;
+            border-top: 1px solid var(--border);
+            color: var(--text-muted);
+        }
+
+        footer a {
+            color: var(--accent-cyan);
+            text-decoration: none;
+        }
+
+        footer a:hover {
+            text-decoration: underline;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .container {
+                padding: 2rem 1rem;
+            }
+
+            .card {
+                padding: 1.5rem;
+            }
+
+            pre {
+                font-size: 0.8rem;
+                padding: 1rem;
+            }
+
+            table {
+                font-size: 0.85rem;
+            }
+
+            .skill-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .progress-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .perm-row {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            h2 {
+                font-size: 1.6rem;
+            }
+
+            .nav {
+                position: relative;
+                top: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Hero -->
+        <div class="hero">
+            <div class="guide-number">מדריך 1 מתוך 3</div>
+            <h1>🔧 מדריך הגדרות ראשוניות</h1>
+            <p>GitHub, Gmail, Skills, והרשאות — הכל מוכן תוך שעה</p>
+        </div>
+
+        <!-- Navigation -->
+        <div class="nav">
+            <h3>📑 תוכן עניינים</h3>
+            <a href="#github">🐙 פתיחת חשבון GitHub — למה ואיך</a>
+            <a href="#git-basics">📝 Git Basics — 5 פקודות שחייבים לדעת</a>
+            <a href="#gmail">📧 חיבור Gmail — OAuth מוסבר בפשטות</a>
+            <a href="#skills">⚡ Skills — הכוח האמיתי של Claude Code</a>
+            <a href="#mcp">🔌 MCP Servers — חיבור לעולם החיצון</a>
+            <a href="#permissions">🔐 הרשאות — מה Claude Code יכול ומה לא</a>
+            <a href="#claude-md">📋 CLAUDE.md — קובץ ההוראות שלך</a>
+            <a href="#next">🗺️ לאן ממשיכים?</a>
+        </div>
+
+        <!-- ===================== Section 1: GitHub ===================== -->
+        <div class="card" id="github">
+            <h2>🐙 פתיחת חשבון GitHub — למה ואיך</h2>
+
+            <h3>למה בכלל צריך GitHub?</h3>
+            <p>בוא נדבר תכלס. מה זה GitHub?</p>
+            <ul>
+                <li><strong>GitHub = Google Drive של קוד.</strong> כל הקבצים שלך, בענן, מגובים.</li>
+                <li><strong>כל מפתח בעולם משתמש בזה</strong> — זה כמו LinkedIn לקוד. אם יש לך פרופיל GitHub, אנשים רואים מה בנית.</li>
+                <li><strong>Claude Code שומר את העבודה שלך שם</strong> — כל פרויקט שתבנה, כל שינוי שתעשה, הכל מגובה ב-GitHub.</li>
+                <li><strong>אם המחשב נשרף — הקוד שלך בטוח.</strong> הכל בענן. קנית מחשב חדש? הורדת הכל בפקודה אחת.</li>
+                <li><strong>Portfolio (תיק עבודות)</strong> — כשתרצה לעבוד עם מישהו או להראות מה אתה יודע, הם ילכו ל-GitHub שלך.</li>
+                <li><strong>חינם לשימוש אישי</strong> — אפסים שקלים. ריפוזיטורים (מאגרי קוד) פרטיים וציבוריים, בלי הגבלה.</li>
+            </ul>
+
+            <p class="info"><strong>בקיצור:</strong> GitHub הוא הבסיס. בלי GitHub אי אפשר לעבוד עם Claude Code ברצינות. זה לוקח 5 דקות להירשם.</p>
+
+            <h3>פתיחת חשבון — צעד אחר צעד</h3>
+
+            <div class="step-row">
+                <span class="step-num">1</span>
+                <div class="step-content">
+                    <strong>נכנסים לאתר</strong>
+                    <p>פתח דפדפן ולך ל-<a href="https://github.com" target="_blank">github.com</a> → לחץ על <strong>Sign Up</strong> (הירשם)</p>
+                </div>
+            </div>
+
+            <div class="step-row">
+                <span class="step-num">2</span>
+                <div class="step-content">
+                    <strong>בחר שם משתמש (Username)</strong>
+                    <p>טיפ: תשתמש בשם האמיתי שלך, כמו <code>kaniel149</code> או <code>your-name</code>. זה מה שאנשים יראו.</p>
+                </div>
+            </div>
+
+            <div class="step-row">
+                <span class="step-num">3</span>
+                <div class="step-content">
+                    <strong>אשר אימייל</strong>
+                    <p>GitHub ישלח לך מייל אימות. לך לתיבת הדואר, לחץ על הלינק.</p>
+                </div>
+            </div>
+
+            <div class="step-row">
+                <span class="step-num">4</span>
+                <div class="step-content">
+                    <strong>דלג על הסקר</strong>
+                    <p>GitHub ישאל שאלות ("מה אתה עושה? כמה אתה מנוסה?") — פשוט תלחץ <strong>Skip</strong> (דלג).</p>
+                </div>
+            </div>
+
+            <p class="success">מזל טוב! יש לך חשבון GitHub. עכשיו נחבר אותו למחשב שלך.</p>
+
+            <h3>הגדרת Git במחשב</h3>
+            <p><strong>Git</strong> זה הכלי שרץ על המחשב שלך ומדבר עם GitHub. תחשוב על זה ככה: <strong>Git = הנהג</strong>, <strong>GitHub = החניון</strong>. הנהג (Git) נוסע ומביא קבצים לחניון (GitHub) ובחזרה.</p>
+
+            <p>פתח Terminal (מסוף) והריץ:</p>
+            <pre><code># הגדר את השם שלך (יופיע ליד כל שינוי שתעשה)
+git config --global user.name "Your Name"
+
+# הגדר את האימייל שלך (אותו אימייל כמו ב-GitHub)
+git config --global user.email "your@email.com"</code></pre>
+
+            <p class="info"><strong>מה זה עושה?</strong> כל פעם ש-Git שומר שינוי, הוא רושם מי עשה את זה. זה השם והאימייל שלך.</p>
+
+            <h3>יצירת מפתח SSH — כדי שלא תכתוב סיסמה כל פעם</h3>
+            <p><strong>SSH Key (מפתח SSH)</strong> — תחשוב על זה כמו מפתח דירה. במקום להקליד סיסמה כל פעם שאתה עולה ל-GitHub, המחשב שלך מראה את המפתח ו-GitHub אומר "אה, זה אתה, תיכנס".</p>
+
+            <h4>שלב 1: צור מפתח</h4>
+            <pre><code># צור מפתח SSH חדש (תחליף את האימייל שלך)
+ssh-keygen -t ed25519 -C "your@email.com"
+
+# לחץ Enter שלוש פעמים (תשתמש בברירות המחדל)
+# Enter → Enter → Enter</code></pre>
+
+            <h4>שלב 2: העתק את המפתח</h4>
+            <pre><code># הצג את המפתח הציבורי שלך
+cat ~/.ssh/id_ed25519.pub
+
+# תראה משהו כזה:
+# ssh-ed25519 AAAAC3Nza... your@email.com
+# העתק את כל השורה (⌘+C)</code></pre>
+
+            <h4>שלב 3: הוסף ל-GitHub</h4>
+            <ol>
+                <li>לך ל-GitHub → לחץ על התמונה שלך למעלה → <strong>Settings</strong> (הגדרות)</li>
+                <li>בתפריט הצדדי: <strong>SSH and GPG keys</strong></li>
+                <li>לחץ <strong>New SSH key</strong> (מפתח חדש)</li>
+                <li>ב-Title כתוב: <code>My Mac</code></li>
+                <li>ב-Key הדבק את מה שהעתקת</li>
+                <li>לחץ <strong>Add SSH key</strong></li>
+            </ol>
+
+            <h4>שלב 4: בדוק שזה עובד</h4>
+            <pre><code>ssh -T git@github.com</code></pre>
+
+            <p class="success"><strong>אם ראית:</strong> "Hi username! You've successfully authenticated, but GitHub does not provide shell access." — מעולה! הכל עובד.</p>
+
+            <h3>הריפוזיטורי הראשון שלך (Repository = מאגר קוד)</h3>
+            <p><strong>Repository</strong> (בקיצור: repo) = תיקיית פרויקט ב-GitHub. כל פרויקט שלך יהיה repo נפרד.</p>
+
+            <h4>צור repo ב-GitHub:</h4>
+            <ol>
+                <li>לך ל-<a href="https://github.com/new" target="_blank">github.com/new</a></li>
+                <li>שם: <code>my-first-project</code></li>
+                <li>בחר: <strong>Private</strong> (פרטי — רק אתה רואה)</li>
+                <li>לחץ <strong>Create repository</strong></li>
+            </ol>
+
+            <h4>חבר את המחשב ל-repo:</h4>
+            <pre><code># צור תיקייה חדשה
+mkdir ~/Desktop/projects/my-first-project
+
+# היכנס לתיקייה
+cd ~/Desktop/projects/my-first-project
+
+# אתחל Git (תגיד ל-Git: "תתחיל לעקוב אחרי התיקייה הזו")
+git init
+
+# צור קובץ ראשון
+echo "# My First Project" > README.md
+
+# הוסף את הקובץ
+git add README.md
+
+# שמור (commit = שמירה עם הודעה)
+git commit -m "first commit"
+
+# הגדר שם Branch ראשי
+git branch -M main
+
+# חבר ל-GitHub (תחליף USERNAME בשם המשתמש שלך)
+git remote add origin git@github.com:USERNAME/my-first-project.git
+
+# העלה ל-GitHub!
+git push -u origin main</code></pre>
+
+            <p class="success"><strong>לך ל-GitHub ורענן את הדף</strong> — תראה את הקובץ <code>README.md</code> שלך! הפרויקט הראשון שלך באוויר.</p>
+        </div>
+
+        <!-- ===================== Section 2: Git Basics ===================== -->
+        <div class="card" id="git-basics">
+            <h2>📝 Git Basics — 5 פקודות שחייבים לדעת</h2>
+
+            <p>אל תלחץ — לא צריך לזכור 100 פקודות. <strong>5 פקודות מכסות 95% מהשימוש היומיומי.</strong> זה כמו נהיגה — הגה, גז, בלם, הילוך, מראות. זהו.</p>
+
+            <table>
+                <tr>
+                    <th>פקודה</th>
+                    <th>מה היא עושה</th>
+                    <th>בשפה פשוטה</th>
+                </tr>
+                <tr>
+                    <td><code>git status</code></td>
+                    <td>מראה מה השתנה מאז השמירה האחרונה</td>
+                    <td>🔍 "תראה לי מה חדש"</td>
+                </tr>
+                <tr>
+                    <td><code>git add .</code></td>
+                    <td>מסמן את כל הקבצים שהשתנו לשמירה</td>
+                    <td>📎 "תוסיף את הכל לחבילה"</td>
+                </tr>
+                <tr>
+                    <td><code>git commit -m "..."</code></td>
+                    <td>שומר את השינויים עם הודעה שמתארת מה שינית</td>
+                    <td>💾 "שמור: הוספתי כפתור התחברות"</td>
+                </tr>
+                <tr>
+                    <td><code>git push</code></td>
+                    <td>מעלה את השמירות ל-GitHub (לענן)</td>
+                    <td>☁️ "תעלה הכל לענן"</td>
+                </tr>
+                <tr>
+                    <td><code>git pull</code></td>
+                    <td>מוריד שינויים חדשים מ-GitHub למחשב</td>
+                    <td>⬇️ "תוריד עדכונים מהענן"</td>
+                </tr>
+            </table>
+
+            <h3>איך זה עובד? — תהליך העבודה</h3>
+            <p>כל פעם שאתה משנה קבצים ורוצה לשמור ב-GitHub, התהליך הוא אותו דבר:</p>
+
+            <div class="diagram">שינית קובץ (עריכה, יצירה, מחיקה)
+                    ↓
+          git add .          ← "תוסיף את כל השינויים לאזור ההכנה"
+                    ↓
+     git commit -m "הוספתי..."  ← "שמור מקומית עם הודעה"
+                    ↓
+           git push           ← "העלה ל-GitHub"</div>
+
+            <p class="info"><strong>דמיין את זה כמו משלוח חבילה:</strong><br>
+            <code>git add</code> = שם דברים בקופסה<br>
+            <code>git commit</code> = סוגר את הקופסה ומדביק פתק ("ספרי בישול")<br>
+            <code>git push</code> = שולח לדואר</p>
+
+            <h3>תרחישים נפוצים</h3>
+
+            <h4>"שיניתי קובץ ורוצה לשמור ב-GitHub"</h4>
+            <pre><code>git add .
+git commit -m "עדכנתי את דף הבית"
+git push</code></pre>
+
+            <h4>"רוצה להוריד פרויקט של מישהו אחר"</h4>
+            <pre><code># clone = יוצר עותק של פרויקט מ-GitHub למחשב שלך
+git clone https://github.com/someone/cool-project.git
+
+# עכשיו יש לך תיקיית cool-project/ עם כל הקבצים</code></pre>
+
+            <h4>"שיניתי משהו ורוצה לחזור אחורה"</h4>
+            <pre><code># ביטול שינויים בקובץ אחד (לפני add)
+git checkout -- filename.txt
+
+# מראה לך את כל ההיסטוריה
+git log --oneline</code></pre>
+
+            <h4>"רוצה לראות מה שיניתי"</h4>
+            <pre><code># מראה את ההבדלים בין מה שיש עכשיו למה ששמור
+git diff</code></pre>
+
+            <p class="warning"><strong>טעות נפוצה:</strong> שוכחים לעשות <code>git add</code> לפני <code>git commit</code>. אם עשית commit ו-Git אומר "nothing to commit" — כנראה שכחת את ה-add.</p>
+        </div>
+
+        <!-- ===================== Section 3: Gmail / OAuth ===================== -->
+        <div class="card" id="gmail">
+            <h2>📧 חיבור Gmail — OAuth מוסבר בפשטות</h2>
+
+            <h3>למה לחבר Gmail ל-Claude Code?</h3>
+            <p>כש-Gmail מחובר, Claude Code יכול:</p>
+            <ul>
+                <li><strong>לקרוא את המיילים שלך</strong> — לסווג מה דחוף ומה לא</li>
+                <li><strong>לארגן את התיבה</strong> — להדביק תגיות, להעביר לתיקיות</li>
+                <li><strong>לשלוח מיילים</strong> — טיוטות, תשובות, פולו-אפ</li>
+                <li><strong>לסכם</strong> — "מה המיילים החשובים מהשבוע?"</li>
+            </ul>
+            <p>החיבור נעשה דרך <strong>MCP</strong> (Model Context Protocol — פרוטוקול חיבור מאובטח). <strong>אתה שולט</strong> על מה Claude Code רואה.</p>
+
+            <h3>מה זה OAuth? (בלי מילים גדולות)</h3>
+            <p>בוא נסביר עם דוגמה מהחיים:</p>
+
+            <div class="info">
+                <strong>OAuth = מפתח זמני לחדר במלון</strong><br><br>
+                כשאתה מגיע למלון, הם לא נותנים לך את המפתח הראשי של כל הבניין. הם נותנים לך <strong>כרטיס מגנטי</strong> שפותח רק את החדר שלך, ורק בימים שהזמנת.<br><br>
+                OAuth עובד בדיוק ככה:<br>
+                • Gmail אומר: "OK, Claude Code יכול <strong>לקרוא</strong> מיילים, אבל <strong>לא למחוק</strong> אותם"<br>
+                • אתה בוחר בדיוק אילו הרשאות לתת<br>
+                • אתה יכול <strong>לבטל את הגישה</strong> בכל רגע<br>
+                • הסיסמה שלך <strong>לא נחשפת</strong> בשום שלב
+            </div>
+
+            <h3>הגדרת Google Cloud Console — צעד אחר צעד</h3>
+            <p>כדי ש-Claude Code יוכל לדבר עם Gmail, צריך "כרטיס כניסה" מ-Google. ככה יוצרים אותו:</p>
+
+            <div class="step-row">
+                <span class="step-num">1</span>
+                <div class="step-content">
+                    <strong>נכנסים ל-Google Cloud Console</strong>
+                    <p>לך ל-<a href="https://console.cloud.google.com" target="_blank">console.cloud.google.com</a> והתחבר עם חשבון Google שלך.</p>
+                </div>
+            </div>
+
+            <div class="step-row">
+                <span class="step-num">2</span>
+                <div class="step-content">
+                    <strong>צור פרויקט חדש (Project)</strong>
+                    <p>למעלה ליד הלוגו → לחץ על שם הפרויקט → <strong>New Project</strong><br>
+                    שם: <code>Claude Code Integration</code><br>
+                    לחץ <strong>Create</strong></p>
+                </div>
+            </div>
+
+            <div class="step-row">
+                <span class="step-num">3</span>
+                <div class="step-content">
+                    <strong>הפעל את Gmail API</strong>
+                    <p>בתפריט הצדדי: <strong>APIs & Services</strong> → <strong>Library</strong><br>
+                    חפש: <code>Gmail API</code><br>
+                    לחץ עליו → <strong>Enable</strong> (הפעל)</p>
+                </div>
+            </div>
+
+            <div class="step-row">
+                <span class="step-num">4</span>
+                <div class="step-content">
+                    <strong>צור OAuth Credentials (פרטי הזדהות)</strong>
+                    <p><strong>APIs & Services</strong> → <strong>Credentials</strong> → <strong>Create Credentials</strong> → <strong>OAuth Client ID</strong><br>
+                    סוג אפליקציה: <strong>Desktop app</strong><br>
+                    שם: <code>Claude Code</code><br>
+                    לחץ <strong>Create</strong><br>
+                    לחץ <strong>Download JSON</strong> — שמור את הקובץ בשם <code>credentials.json</code></p>
+                </div>
+            </div>
+
+            <div class="step-row">
+                <span class="step-num">5</span>
+                <div class="step-content">
+                    <strong>הגדר OAuth Consent Screen (מסך הסכמה)</strong>
+                    <p><strong>APIs & Services</strong> → <strong>OAuth consent screen</strong><br>
+                    בחר: <strong>External</strong><br>
+                    שם האפליקציה: <code>Claude Code</code><br>
+                    מייל תמיכה: האימייל שלך<br>
+                    <strong>חשוב:</strong> ב-<strong>Test users</strong> → הוסף את האימייל שלך!</p>
+                </div>
+            </div>
+
+            <div class="step-row">
+                <span class="step-num">6</span>
+                <div class="step-content">
+                    <strong>הרץ אימות (Authentication)</strong>
+                    <p>שים את <code>credentials.json</code> בתיקיית הפרויקט והרץ:</p>
+                </div>
+            </div>
+
+            <pre><code># הרץ את סקריפט האימות
+python auth.py
+
+# הדפדפן ייפתח אוטומטית
+# התחבר עם Google → לחץ "Allow" (אשר)
+# Token נשמר — לא תצטרך לעשות את זה שוב</code></pre>
+
+            <p class="success"><strong>מעולה!</strong> עכשיו Claude Code יכול לגשת ל-Gmail שלך בצורה מאובטחת.</p>
+
+            <h3>אבטחה — קבצים שלעולם לא משתפים</h3>
+            <p class="warning"><strong>credentials.json</strong> מכיל את מפתחות ההזדהות שלך. <strong>לעולם אל תשתף</strong> אותו, אל תעלה אותו ל-GitHub, אל תשלח אותו למישהו.</p>
+
+            <p>צור קובץ <code>.gitignore</code> (קובץ שאומר ל-Git: "התעלם מהקבצים האלה"):</p>
+            <pre><code># צור קובץ .gitignore בתיקיית הפרויקט
+# הקבצים ברשימה לעולם לא יעלו ל-GitHub
+
+credentials.json
+token_*.json
+.env
+*.secret
+node_modules/</code></pre>
+        </div>
+
+        <!-- ===================== Section 4: Skills ===================== -->
+        <div class="card" id="skills">
+            <h2>⚡ Skills — הכוח האמיתי של Claude Code</h2>
+
+            <h3>מה זה Skills? (יכולות מיוחדות)</h3>
+            <p>תחשוב על Claude Code כמו טלפון חכם. הטלפון לבד חכם — אבל כשמתקינים <strong>אפליקציות</strong>, הוא הופך לסופר-כלי.</p>
+
+            <div class="info">
+                <strong>Claude Code לבד</strong> = יודע לכתוב קוד, לקרוא קבצים, להריץ פקודות.<br>
+                <strong>Claude Code + Skills</strong> = יוצר PDF, שולח WhatsApp, מנהל יומן, מנתח אקסלים, בונה סרטונים, ועוד.<br><br>
+                כל Skill הוא "כוח-על" שמוסיפים ל-Claude Code. מתקין מה שצריך, משתמש.
+            </div>
+
+            <h3>Skills פופולריים — מה כל אחד עושה</h3>
+
+            <div class="skill-grid">
+                <div class="skill-card">
+                    <div class="skill-name">/pdf</div>
+                    <div class="skill-desc">יוצר, קורא ומנתח קבצי PDF</div>
+                    <div class="skill-example">"צור PDF של הצעת המחיר"</div>
+                </div>
+                <div class="skill-card">
+                    <div class="skill-name">/calendar</div>
+                    <div class="skill-desc">מנהל את Google Calendar שלך</div>
+                    <div class="skill-example">"מה יש לי מחר? תוסיף פגישה ב-10"</div>
+                </div>
+                <div class="skill-card">
+                    <div class="skill-name">/whatsapp</div>
+                    <div class="skill-desc">שולח וקורא הודעות WhatsApp</div>
+                    <div class="skill-example">"שלח ללקוח שההצעה מוכנה"</div>
+                </div>
+                <div class="skill-card">
+                    <div class="skill-name">/summarize</div>
+                    <div class="skill-desc">מסכם קישורים, מאמרים וסרטונים</div>
+                    <div class="skill-example">"סכם את הסרטון הזה מיוטיוב"</div>
+                </div>
+                <div class="skill-card">
+                    <div class="skill-name">/transcribe</div>
+                    <div class="skill-desc">מתמלל קבצי אודיו לטקסט</div>
+                    <div class="skill-example">"תמלל את ההקלטה מהפגישה"</div>
+                </div>
+                <div class="skill-card">
+                    <div class="skill-name">/speech-generator</div>
+                    <div class="skill-desc">יוצר קול AI מטקסט (Text-to-Speech)</div>
+                    <div class="skill-example">"תקריא את הטקסט בעברית"</div>
+                </div>
+                <div class="skill-card">
+                    <div class="skill-name">/remotion</div>
+                    <div class="skill-desc">יוצר סרטוני וידאו מקוד</div>
+                    <div class="skill-example">"בנה סרטון אנימציה של 30 שניות"</div>
+                </div>
+                <div class="skill-card">
+                    <div class="skill-name">/xlsx</div>
+                    <div class="skill-desc">עובד עם קבצי אקסל ו-CSV</div>
+                    <div class="skill-example">"תנתח את הנתונים בקובץ הזה"</div>
+                </div>
+                <div class="skill-card">
+                    <div class="skill-name">/pptx</div>
+                    <div class="skill-desc">יוצר מצגות PowerPoint</div>
+                    <div class="skill-example">"בנה מצגת 10 שקפים על המוצר"</div>
+                </div>
+                <div class="skill-card">
+                    <div class="skill-name">/bird</div>
+                    <div class="skill-desc">חיבור ל-Twitter/X — סריקת טרנדים</div>
+                    <div class="skill-example">"מה טרנדי היום ב-AI?"</div>
+                </div>
+            </div>
+
+            <h3>איך מפעילים Skill?</h3>
+            <p>פשוט מקליד את שם ה-Skill בשיחה עם Claude Code:</p>
+
+            <pre><code># ראה את כל ה-Skills הזמינים
+claude "/skills"
+
+# הפעל skill ספציפי — פשוט תבקש את מה שאתה צריך
+"צור PDF של ההצעה" → Claude Code מזהה שצריך /pdf ומפעיל אותו
+"שלח הודעה בוואטסאפ" → Claude Code מזהה שצריך /whatsapp</code></pre>
+
+            <h3>איך זה עובד מאחורי הקלעים?</h3>
+
+            <div class="diagram">    אתה: "שלח הודעה ללקוח בוואטסאפ"
+                        ↓
+     Claude Code מזהה: צריך את Skill → /whatsapp
+                        ↓
+         מפעיל MCP Server → WhatsApp API
+                        ↓
+         שולח הודעה ✅ → "ההודעה נשלחה!"</div>
+
+            <p class="info"><strong>הנקודה החשובה:</strong> אתה לא צריך לדעת איך ה-Skill עובד מבפנים. פשוט תבקש מ-Claude Code מה שאתה צריך, והוא ידע איזה Skill להפעיל.</p>
+        </div>
+
+        <!-- ===================== Section 5: MCP Servers ===================== -->
+        <div class="card" id="mcp">
+            <h2>🔌 MCP Servers — חיבור לעולם החיצון</h2>
+
+            <h3>מה זה MCP?</h3>
+            <p><strong>MCP = Model Context Protocol</strong> (פרוטוקול הקשר למודל). נשמע מסובך? בוא נפשט.</p>
+
+            <div class="info">
+                <strong>MCP = כמו כבל USB.</strong><br><br>
+                כבל USB מחבר את הטלפון למחשב — MCP מחבר את Claude Code לשירותים חיצוניים.<br>
+                • USB → מחשב ↔ טלפון<br>
+                • MCP → Claude Code ↔ Gmail, Calendar, WhatsApp, Drive, Supabase...<br><br>
+                בלי MCP, Claude Code חי בבועה. עם MCP — הוא מחובר לכל העולם.
+            </div>
+
+            <h3>איפה מגדירים MCP Servers?</h3>
+            <p>ההגדרות נמצאות בקובץ הגדרות של Claude Code:</p>
+
+            <pre><code># הצג את קובץ ההגדרות
+cat ~/.claude/settings.json</code></pre>
+
+            <h4>דוגמה לקובץ הגדרות עם MCP:</h4>
+            <pre><code>{
+  "mcpServers": {
+    "google-calendar": {
+      "command": "npx",
+      "args": ["-y", "@anthropic-ai/mcp-google-calendar"]
+    },
+    "gdrive": {
+      "command": "npx",
+      "args": ["-y", "@anthropic-ai/mcp-gdrive"]
+    },
+    "whatsapp": {
+      "command": "npx",
+      "args": ["-y", "@anthropic-ai/mcp-whatsapp"]
+    },
+    "supabase": {
+      "command": "npx",
+      "args": ["-y", "@anthropic-ai/mcp-supabase"]
+    }
+  }
+}</code></pre>
+
+            <p class="info"><strong>מה קורה כאן?</strong> כל שורה מגדירה "חיבור" לשירות. כש-Claude Code עולה, הוא מתחבר אוטומטית לכל ה-Servers ברשימה.</p>
+
+            <h3>MCP Servers זמינים</h3>
+
+            <table>
+                <tr>
+                    <th>Server</th>
+                    <th>מה מחבר</th>
+                    <th>מה אפשר לעשות</th>
+                </tr>
+                <tr>
+                    <td><span class="badge">Google Calendar</span></td>
+                    <td>יומן גוגל</td>
+                    <td>לראות/ליצור/לערוך אירועים, לבדוק זמינות</td>
+                </tr>
+                <tr>
+                    <td><span class="badge">Google Drive</span></td>
+                    <td>גוגל דרייב</td>
+                    <td>לקרוא/ליצור מסמכים, גיליונות, מצגות</td>
+                </tr>
+                <tr>
+                    <td><span class="badge">WhatsApp</span></td>
+                    <td>וואטסאפ</td>
+                    <td>לשלוח/לקרוא הודעות, קבצים, אודיו</td>
+                </tr>
+                <tr>
+                    <td><span class="badge">Supabase</span></td>
+                    <td>בסיס נתונים</td>
+                    <td>SQL queries, יצירת טבלאות, migrations</td>
+                </tr>
+                <tr>
+                    <td><span class="badge">GitHub</span></td>
+                    <td>גיטהאב</td>
+                    <td>ניהול repos, Pull Requests, Issues</td>
+                </tr>
+            </table>
+
+            <h3>איך מוסיפים MCP Server חדש?</h3>
+            <pre><code># פתח את קובץ ההגדרות בעורך
+claude "/settings"
+
+# או ערוך ידנית:
+nano ~/.claude/settings.json
+
+# הוסף את ה-Server החדש בתוך "mcpServers"
+# שמור ← סגור ← פתח Claude Code מחדש</code></pre>
+
+            <p class="warning"><strong>שים לב:</strong> חלק מה-MCP Servers דורשים אימות נפרד (כמו OAuth ל-Gmail שהסברנו למעלה). ה-Server יגיד לך מה צריך כשתנסה להשתמש בו בפעם הראשונה.</p>
+        </div>
+
+        <!-- ===================== Section 6: Permissions ===================== -->
+        <div class="card" id="permissions">
+            <h2>🔐 הרשאות — מה Claude Code יכול ומה לא</h2>
+
+            <h3>מערכת ההרשאות — הגנה על הקבצים שלך</h3>
+            <p>Claude Code הוא חזק — הוא יכול לערוך קבצים, להריץ פקודות, ולגשת לשירותים חיצוניים. אבל <strong>הוא תמיד שואל רשות לפני שעושה משהו משמעותי.</strong></p>
+
+            <p>חשוב על זה ככה: Claude Code הוא כמו קבלן שיפוצים. הוא מומחה, אבל לפני שהורס קיר הוא שואל: "בטוח שאתה רוצה שאהרוס את הקיר הזה?"</p>
+
+            <h3>3 סוגי פעולות</h3>
+
+            <div class="perm-row">
+                <span class="perm-icon">✅</span>
+                <div class="perm-details">
+                    <strong>Read (קריאה) — תמיד מותר</strong>
+                    <span>Claude Code יכול לקרוא כל קובץ בתיקיית הפרויקט שלך. הוא רואה את הקוד, מבין את המבנה, ויודע מה קורה. <strong>קריאה לא משנה שום דבר</strong> — זה בטוח.</span>
+                </div>
+            </div>
+
+            <div class="perm-row">
+                <span class="perm-icon">⚠️</span>
+                <div class="perm-details">
+                    <strong>Write (כתיבה/עריכה) — צריך אישור</strong>
+                    <span>כשClaude Code רוצה <strong>לשנות קובץ, ליצור קובץ חדש, או למחוק משהו</strong> — הוא שואל אותך קודם. אתה רואה בדיוק מה הוא רוצה לשנות ומאשר.</span>
+                </div>
+            </div>
+
+            <div class="perm-row">
+                <span class="perm-icon">🔴</span>
+                <div class="perm-details">
+                    <strong>Execute (הרצת פקודות) — צריך אישור</strong>
+                    <span>כשClaude Code רוצה <strong>להריץ פקודה ב-Terminal</strong> (כמו <code>npm install</code> או <code>git push</code>) — הוא מציג לך את הפקודה ומחכה לאישור.</span>
+                </div>
+            </div>
+
+            <h3>איך זה נראה בפועל?</h3>
+            <p>כשClaude Code רוצה לערוך קובץ, אתה רואה דיאלוג כזה:</p>
+
+            <div class="permission-dialog">
+                <div class="dialog-title">Claude wants to edit:</div>
+                <div class="dialog-file">src/App.tsx</div>
+                <div class="dialog-buttons">
+                    <span class="btn-allow">Allow</span>
+                    <span class="btn-deny">Deny</span>
+                    <span class="btn-always">Allow Always</span>
+                </div>
+            </div>
+
+            <ul>
+                <li><strong>Allow</strong> (אשר) — מאשר את הפעולה הספציפית הזו</li>
+                <li><strong>Deny</strong> (סרב) — לא, תודה. Claude Code יבין ויעשה משהו אחר</li>
+                <li><strong>Allow Always</strong> (אשר תמיד) — אל תשאל אותי שוב על פעולות מסוג זה</li>
+            </ul>
+
+            <h3>מצבי הרשאות (Permission Modes)</h3>
+
+            <table>
+                <tr>
+                    <th>מצב</th>
+                    <th>מה קורה</th>
+                    <th>למי מתאים</th>
+                </tr>
+                <tr>
+                    <td><span class="badge">Default</span></td>
+                    <td>שואל על <strong>כל דבר</strong> — עריכות ופקודות</td>
+                    <td>מתחילים — <strong>מומלץ!</strong></td>
+                </tr>
+                <tr>
+                    <td><span class="badge">Accept Edits</span></td>
+                    <td>מאשר עריכת קבצים אוטומטית, שואל רק על פקודות Terminal</td>
+                    <td>משתמשים עם ניסיון</td>
+                </tr>
+                <tr>
+                    <td><span class="badge">YOLO / Bypass</span></td>
+                    <td>מאשר <strong>הכל</strong> אוטומטית</td>
+                    <td>מפתחים מנוסים בלבד</td>
+                </tr>
+            </table>
+
+            <p class="warning"><strong>המלצה למתחילים:</strong> תישאר ב-Default. תקרא מה Claude Code רוצה לעשות לפני שמאשר. אחרי שבוע-שבועיים, כשתרגיש בנוח, תשדרג ל-Accept Edits.</p>
+
+            <h3>טיפים חשובים לאבטחה</h3>
+
+            <div class="warning">
+                <strong>לעולם אל תשתף API keys (מפתחות גישה) בצ'אט או ב-GitHub!</strong><br>
+                API key הוא כמו סיסמה לשירות. אם מישהו מוצא אותו — הוא יכול להשתמש בחשבון שלך.
+            </div>
+
+            <div class="warning">
+                <strong>תשתמש בקובץ <code>.env</code> לכל הסיסמאות והמפתחות!</strong><br>
+                קובץ <code>.env</code> (Environment = סביבה) מכיל את כל הסודות שלך. הוא נשאר רק על המחשב שלך.
+                <pre style="margin-top: 0.5rem; margin-bottom: 0;"><code># דוגמה לקובץ .env
+ANTHROPIC_API_KEY=sk-ant-your-key-here
+GOOGLE_MAPS_API_KEY=AIza-your-key
+STRIPE_SECRET_KEY=sk_live-your-key</code></pre>
+            </div>
+
+            <div class="warning">
+                <strong>תוסיף <code>.env</code> ל-<code>.gitignore</code>!</strong><br>
+                ככה Git יתעלם מהקובץ ולעולם לא יעלה אותו ל-GitHub. שכחת? ה-API keys שלך חשופים לכל העולם.
+            </div>
+
+            <div class="warning">
+                <strong>תבדוק מה Claude Code רוצה לעשות לפני שמאשר!</strong><br>
+                תקרא את ההודעה. תסתכל על הקובץ. תבין מה הפקודה עושה. רק אז תלחץ Allow.
+            </div>
+        </div>
+
+        <!-- ===================== Section 7: CLAUDE.md ===================== -->
+        <div class="card" id="claude-md">
+            <h2>📋 CLAUDE.md — קובץ ההוראות שלך</h2>
+
+            <h3>מה זה CLAUDE.md?</h3>
+            <p><code>CLAUDE.md</code> הוא קובץ טקסט פשוט שנמצא בתיקיית הפרויקט שלך. Claude Code <strong>קורא אותו ראשון</strong> כל פעם שמתחילים שיחה חדשה.</p>
+
+            <div class="info">
+                <strong>תחשוב על CLAUDE.md כמו Brief לעובד חדש.</strong><br><br>
+                כשמגיע עובד חדש לחברה, נותנים לו מסמך: "ככה אנחנו עובדים פה. השפה שלנו. הכלים שלנו. מה לעשות ומה לא לעשות."<br><br>
+                CLAUDE.md זה בדיוק את זה — אבל ל-Claude Code. הוא קורא ויודע בדיוק איך אתה רוצה שהוא יעבוד.
+            </div>
+
+            <h3>מה לשים בקובץ CLAUDE.md?</h3>
+            <p>הנה דוגמה מלאה עם כל הסעיפים החשובים:</p>
+
+            <div class="claudemd-example"><span class="cm-heading"># Project: My App</span>
+
+<span class="cm-subheading">## Preferences</span>
+- Language: Hebrew (עברית)
+- Theme: Dark mode
+- Design: Glassmorphism, modern
+- RTL: Always support right-to-left
+
+<span class="cm-subheading">## Tech Stack</span>
+- Frontend: React + TypeScript + Tailwind
+- Backend: Supabase
+- Deploy: Vercel
+
+<span class="cm-subheading">## Rules</span>
+- Always write tests
+- Use Hebrew for UI text, English for code/docs
+- Never commit .env files
+- Commit messages in English
+- Mobile-first responsive design
+
+<span class="cm-subheading">## Current Status</span>
+- [x] Set up database
+- [x] Build login page
+- [ ] Add payment integration
+- [ ] Build admin dashboard
+
+<span class="cm-subheading">## API Keys Location</span>
+- Supabase: .env file (local)
+- Stripe: Vercel environment variables
+- Never hardcode keys in source code!</div>
+
+            <h3>רמות של CLAUDE.md — גלובלי vs. פרויקט</h3>
+            <p>אפשר ליצור CLAUDE.md בשני מקומות:</p>
+
+            <table>
+                <tr>
+                    <th>מיקום</th>
+                    <th>תחום השפעה</th>
+                    <th>דוגמה למה לשים שם</th>
+                </tr>
+                <tr>
+                    <td><code>~/CLAUDE.md</code></td>
+                    <td><strong>גלובלי</strong> — חל על כל הפרויקטים</td>
+                    <td>שפה מועדפת, סגנון עיצוב, כללים כלליים</td>
+                </tr>
+                <tr>
+                    <td><code>~/Desktop/projects/my-app/CLAUDE.md</code></td>
+                    <td><strong>ספציפי לפרויקט</strong> — חל רק על הפרויקט הזה</td>
+                    <td>טכנולוגיות, סטטוס נוכחי, TODO list</td>
+                </tr>
+            </table>
+
+            <p class="info"><strong>מה קורה כששניהם קיימים?</strong> הפרויקט מנצח! אם ב-CLAUDE.md הגלובלי כתוב "Theme: Light mode" אבל ב-CLAUDE.md של הפרויקט כתוב "Theme: Dark mode" — Claude Code ישתמש ב-Dark mode.</p>
+
+            <h3>טיפים מתקדמים</h3>
+
+            <h4>עדכן את CLAUDE.md בסוף כל Session (שיחה)</h4>
+            <p>אחרי שגמרת לעבוד, תבקש מ-Claude Code: <strong>"תעדכן את ה-CLAUDE.md עם מה שעשינו היום"</strong>. ככה בפעם הבאה שתפתח שיחה, Claude Code יזכור בדיוק איפה עצרת.</p>
+
+            <h4>הוסף "Last Session Summary" (סיכום שיחה אחרונה)</h4>
+            <pre><code>## Last Session (2026-02-09)
+### What was done:
+- Built login page with Google OAuth
+- Fixed responsive layout on mobile
+- Added Hebrew translations
+
+### Next steps:
+- [ ] Build dashboard
+- [ ] Connect payment (Stripe)
+- [ ] Add email notifications</code></pre>
+
+            <h4>הגדר כללי "Do" ו-"Don't"</h4>
+            <pre><code>## Rules
+### DO:
+- Write clean, commented code
+- Use TypeScript (not plain JavaScript)
+- Test on mobile
+
+### DON'T:
+- Never use var (use const/let)
+- Never commit secrets
+- Don't use inline styles (use Tailwind)</code></pre>
+        </div>
+
+        <!-- ===================== Section 8: What's Next ===================== -->
+        <div class="card" id="next">
+            <h2>🗺️ לאן ממשיכים?</h2>
+
+            <p>כל הכבוד! סיימת את המדריך השני. בוא נראה איפה אתה עומד:</p>
+
+            <div class="progress-grid">
+                <div class="progress-card completed">
+                    <div class="progress-status">✅</div>
+                    <div class="progress-title">מדריך אפס — מילון AI + התקנת Claude Code</div>
+                    <div class="progress-desc">הבנת מה זה AI, Terminal, API. התקנת Claude Code והרצת פקודה ראשונה.</div>
+                </div>
+                <div class="progress-card current">
+                    <div class="progress-status">✅ את/ה כאן!</div>
+                    <div class="progress-title">מדריך הגדרות ראשוניות</div>
+                    <div class="progress-desc">פתחת GitHub, למדת Git, חיברת Gmail, הכרת Skills, הגדרת הרשאות, יצרת CLAUDE.md.</div>
+                </div>
+                <div class="progress-card next-up">
+                    <div class="progress-status">➡️ הבא בתור</div>
+                    <div class="progress-title">מדריך AI Agents — Morning Briefing + Email Scanner</div>
+                    <div class="progress-desc">בניית סוכנים חכמים שעובדים בשבילך. פודקאסט בוקר אוטומטי + סורק מיילים עם AI.</div>
+                    <p style="margin-top: 0.8rem;"><a href="agents-guide.html">→ למדריך AI Agents</a></p>
+                </div>
+            </div>
+
+            <h3>מה עשית עד עכשיו?</h3>
+            <ul>
+                <li>✅ <strong>GitHub</strong> — יש לך חשבון, SSH key, ו-repo ראשון</li>
+                <li>✅ <strong>Git</strong> — אתה יודע את 5 הפקודות הבסיסיות</li>
+                <li>✅ <strong>Gmail/OAuth</strong> — אתה מבין איך חיבור מאובטח עובד</li>
+                <li>✅ <strong>Skills</strong> — אתה יודע שClaude Code יכול לעשות הרבה יותר מלכתוב קוד</li>
+                <li>✅ <strong>MCP</strong> — אתה מבין איך Claude Code מתחבר לעולם החיצון</li>
+                <li>✅ <strong>הרשאות</strong> — אתה יודע מה בטוח ומה דורש זהירות</li>
+                <li>✅ <strong>CLAUDE.md</strong> — אתה יודע איך "ללמד" את Claude Code לעבוד בדיוק כמו שאתה רוצה</li>
+            </ul>
+
+            <div class="success">
+                <strong>עכשיו יש לך GitHub, Gmail מחובר, Skills מותקנים, והרשאות מוגדרות. אתה מוכן לבנות את ה-Agent הראשון שלך!</strong><br><br>
+                המדריך הבא לוקח את כל מה שלמדת כאן ובונה איתו משהו אמיתי: סוכן AI שסורק חדשות ומיילים ושולח לך סיכום כל בוקר. חיים אחרים.
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <footer>
+            <p><strong>נבנה על ידי:</strong> Kaniel Tordjman (<a href="https://github.com/kaniel149" target="_blank">@kaniel149</a>)</p>
+            <p><strong>טכנולוגיות:</strong> Claude Code • GitHub • Gmail API • MCP Protocol</p>
+            <p><strong>רישיון:</strong> MIT — חופשי לשימוש, העתקה, ושיפור</p>
+            <p style="margin-top: 2rem;">שאלות? שלח מייל ל-<a href="mailto:k@kanielt.com">k@kanielt.com</a></p>
+            <p style="margin-top: 2rem; font-size: 1.5rem;">בהצלחה! 🚀</p>
+        </footer>
+    </div>
+</body>
+</html>
